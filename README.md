@@ -1,2 +1,55 @@
-# AI-SDD-DesingPhilosophy
-A starting point for AI assisted and SDD. Includes different downloadable skills according to the project needs, agent instruction, MCP connections and other resources that may be useful when coding with agents.
+# AI-SDD-DesignPhilosophy
+
+A starting point for AI-assisted, Spec-Driven Development (SDD). The project aims to provide a curated source of reusable agent instructions, skills, templates, deterministic checks, and Model Context Protocol (MCP) resources, so each project can adopt only the support it needs.
+
+> **Project status:** This repository is in its initial design stage. The architecture and planned deliverables are described in [Repo_creation.md](./Repo_creation.md); the CLI, templates, skills, registries, and CI described there are not yet implemented.
+
+## Design principles
+
+- **Write the spec before the code.** Use explicit acceptance objectives and verification evidence to guide implementation.
+- **Keep project context lean.** Put universal guidance in a short always-on instruction file and load specialized rules and skills only when relevant.
+- **Use the simplest suitable layer.** Prefer local rules or scripts over an MCP integration when they can do the job.
+- **Make important checks deterministic.** Use scripts and hooks for requirements such as tests, linting, type checks, and secret checks instead of relying only on agent instructions.
+- **Preserve project ownership.** Scaffolding and updates should avoid overwriting existing files or project-specific customizations.
+- **Treat integrations as supply-chain dependencies.** Pin external skill versions and use placeholders, not secrets, in generated configuration.
+
+## Planned architecture
+
+The project is organized around four layers:
+
+1. **Always-on rules**: concise universal instructions, SDD workflow guidance, and pointers to relevant checks.
+2. **Scoped rules and skills**: progressive-disclosure guidance for tasks or technologies that need it.
+3. **Deterministic guardrails**: scripts and hooks that enforce objective checks.
+4. **MCP integrations**: a curated catalog and custom-server starters for cases that need external services or stateful integrations.
+
+The planned `sdd` CLI will help projects initialize and maintain this setup. Its proposed commands include `init`, `add`, `sync`, `check`, `list`, and `mcp new`. These commands and components are goals, not available functionality yet.
+
+## Intended SDD workflow
+
+The default workflow is:
+
+**Spec -> Plan -> human approval -> Tasks -> Implement and self-verify -> Review**
+
+The design proposes three levels of ceremony:
+
+- **Small:** A concise `BRIEF.md` with scope and an acceptance checklist.
+- **Standard:** Separate specification, plan, tasks, and verification documents.
+- **Heavy:** The standard documents plus architecture decision records and risk/security planning.
+
+Each specification should define measurable `OBJ-xx` acceptance objectives and state how each objective will be verified.
+
+## Getting started
+
+There is no installer or CLI to run yet. To review the project vision and planned implementation in detail, start with [Repo_creation.md](./Repo_creation.md).
+
+## Roadmap
+
+The design document outlines these implementation phases:
+
+1. Foundation documentation and schemas.
+2. SDD templates, rules, and core skills.
+3. TypeScript and Python MCP starter projects.
+4. The interactive `sdd` CLI.
+5. CI and dogfooding the CLI against this repository.
+
+The architecture and detailed completion criteria are in [Repo_creation.md](./Repo_creation.md).
