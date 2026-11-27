@@ -63,15 +63,17 @@ The outline is a content guide, not a requirement to use these exact headings in
 
 ## Acceptance criteria
 
-- [ ] A generated `AGENTS.md` is fewer than 150 lines, counting managed markers.
-- [ ] Guidance is portable and does not assume a language, framework, or agent-specific feature.
-- [ ] The distinction between tiny isolated fixes and non-trivial changes is actionable and includes the agreed impact-based triggers.
-- [ ] Standard and Heavy work pause for human plan approval; Small work does not require that gate.
-- [ ] Material ambiguity triggers a focused question; non-material ambiguity can proceed with stated assumptions.
-- [ ] Verification reporting distinguishes checks run, checks failed, and checks not run.
-- [ ] Scope preservation, confirmation before destructive/external side effects, and no-commit-without-request behavior are explicit.
-- [ ] Detailed procedures are linked to the appropriate scoped resource rather than duplicated.
-- [ ] The Always-on guidance has corresponding pointers to available rules, skills, and deterministic checks, without presenting planned-but-unavailable resources as installed.
+- [x] A generated `AGENTS.md` is fewer than 150 lines, counting managed markers.
+- [x] Guidance is portable and does not assume a language, framework, or agent-specific feature.
+- [x] The distinction between tiny isolated fixes and non-trivial changes is actionable and includes the agreed impact-based triggers.
+- [x] Standard and Heavy work pause for human plan approval; Small work does not require that gate.
+- [x] Material ambiguity triggers a focused question; non-material ambiguity can proceed with stated assumptions.
+- [x] Verification reporting distinguishes checks run, checks failed, and checks not run.
+- [x] Scope preservation, confirmation before destructive/external side effects, and no-commit-without-request behavior are explicit.
+- [x] Detailed procedures are linked to the appropriate scoped resource rather than duplicated.
+- [x] The Always-on guidance has corresponding pointers to available rules, skills, and deterministic checks, without presenting planned-but-unavailable resources as installed.
+
+Verification note: `AGENTS.md` is 22 lines and links to the scoped-rule index. No skills or deterministic-check configuration are currently present, and the guidance does not imply they are installed.
 
 ## Open decisions
 
