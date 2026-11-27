@@ -19,4 +19,4 @@ These instructions apply throughout this repository. Follow the user's request, 
 
 - Do not create commits unless the user explicitly requests them.
 - Follow more specific project instructions and use scoped rules, skills, scripts, or hooks when available and relevant. Do not duplicate their detailed procedures here.
-- Future additions about skills, rules, or checks may be added to this file as pointers; do not assume they are installed or available unless explicitly stated.
+- Use the [scoped rule index](.agents/rules/README.md) to identify and apply rules relevant to the task. Do not assume other skills or checks are installed unless they are present in the repository.
