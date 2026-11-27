@@ -1,0 +1,128 @@
+## 1. Vision & Core Design Philosophy
+
+Build a personal-first, open-source-ready Spec-Driven Development (SDD) starter ecosystem for AI-assisted software engineering: a Git repository acting as the curated source of truth plus a lightweight TypeScript CLI (`sdd`) that scaffolds and safely updates only what a given project actually needs.
+
+### The 4-Layer Architecture Rule
+
+Every capability in a scaffolded project is placed in the lowest-overhead layer that fits:
+
+1. **Always-on Rules (`AGENTS.md`, strictly <150 lines)** — Universal invariants, SDD workflow rules, definition of done, and pointers to skills/checks. Zero stack bloat.
+2. **Scoped Rules & Progressive-Disclosure Skills (`.agents/rules/*.md`, `.agents/skills/<name>/SKILL.md`)** — Loaded only when relevant. Authored in portable standards (`AGENTS.md` + `SKILL.md`), natively discovered by Antigravity, with optional thin adapters (e.g., `CLAUDE.md` / `.cursor/rules`) when requested.
+3. **Deterministic Guardrails (Hooks + Scripts)** — Hard checks (lint, tests, typecheck, secret scanning, objective validation) enforced via scripts/hooks rather than relying on LLM compliance.
+4. **MCPs (Curated Catalog + Custom Builder)** — Used only when justified over a local CLI + skill (external SaaS/OAuth, stateful browser/DB/design integrations, or custom project APIs).
+
+## 2. Target Repository Architecture
+
+```text
+AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (folder rename optional)
+├── README.md                       # Overview, quickstart, 4-layer summary
+├── docs/
+│   ├── philosophy.md               # SDD principles & the 4-layer architecture
+│   ├── cli-vs-skill-vs-mcp.md      # Decision matrix for choosing the right tool layer
+│   ├── evaluation-rubric.md        # Objective criteria for admitting skills & MCPs
+│   └── agent-adapters.md           # Antigravity-native setup + optional cross-agent adapters
+├── templates/
+│   ├── sdd/
+│   │   ├── small/                  # BRIEF.md (problem, scope, acceptance checklist)
+│   │   ├── standard/               # 01-SPEC.md, 02-PLAN.md, 03-TASKS.md, VERIFICATION.md
+│   │   └── heavy/                  # + ADRS/000-template.md, 04-RISKS-AND-SECURITY.md
+│   ├── rules/
+│   │   ├── core/AGENTS.md.tmpl     # <150-line universal AGENTS.md with managed markers
+│   │   └── scoped/                 # sdd-gates.md, testing.md, git-hygiene.md, security.md
+│   ├── hooks/                      # Deterministic check scripts + Antigravity hooks.json template
+│   └── mcp-starters/
+│       ├── typescript/             # @modelcontextprotocol/sdk + Zod + Vitest + Inspector config
+│       └── python/                 # FastMCP + Pydantic + Pytest + Inspector config
+├── skills/                         # First-party core skills (universal v1 core)
+│   ├── sdd-interview-and-spec/SKILL.md
+│   ├── sdd-plan-and-tasks/SKILL.md
+│   ├── sdd-verify-objectives/SKILL.md
+│   ├── code-review-and-audit/SKILL.md
+│   ├── systematic-debugging/SKILL.md
+│   ├── security-baseline/SKILL.md
+│   └── build-custom-mcp/SKILL.md
+├── registry/                       # Machine-readable curated catalogs + Zod/JSON schemas
+│   ├── schemas/                    # Schemas for skills, mcps, packs, and sdd.manifest.json
+│   ├── skills.registry.json        # Core skills + vetted external skills (pinned ref + rubric score)
+│   ├── mcps.registry.json          # Categorized MCPs (trust tier, risk level, env vars, CLI alt)
+│   └── packs.registry.json         # v1: universal-core (extensible for stack packs in v2)
+├── cli/                            # TypeScript/Node.js CLI (`sdd`)
+│   ├── package.json
+│   ├── tsconfig.json
+│   ├── src/
+│   │   ├── index.ts                # CLI entrypoint
+│   │   ├── commands/               # init, add, sync, check, list, mcp-new
+│   │   ├── core/                   # manifest, managed-block merger, pinned fetcher, adapters
+│   │   └── ui/                     # Interactive prompts
+│   └── test/                       # Unit + end-to-end scaffolding tests (fresh & existing repos)
+└── .github/workflows/ci.yml        # Schema, frontmatter, line-budget, CLI, and MCP template CI
+```
+
+## 3. Detailed Component Specifications
+
+### A. Tiered SDD Workflow (Spec-First Gated Loop)
+
+Default loop in scaffolded projects: `Spec → Plan → [Human Approval Gate] → Tasks → Implement + Self-Verify → Review`
+
+- **Small tier:** Collapses Spec + Plan into a single `BRIEF.md` with a concise acceptance checklist.
+- **Standard tier (default):** Separate `01-SPEC.md` (with numbered objectives `OBJ-01..N`), `02-PLAN.md` (architecture, file map, verification commands), human approval checkpoint, `03-TASKS.md`, and `VERIFICATION.md`.
+- **Heavy tier:** Adds Architecture Decision Records (`ADRS/`), `04-RISKS-AND-SECURITY.md` (threat model, rollback strategy), and milestone gates.
+
+### B. Skills Management & Evaluation Rubric
+
+- **In-repo core skills (7 in v1):** Own the SDD lifecycle, objective verification, debugging, review, security baseline, and custom MCP creation.
+- **Curated external skills (`registry/skills.registry.json`):** Downloaded on demand from pinned commits/tags (never floating `main`), annotated with estimated token footprint, trigger scope, source trust, and rubric score.
+- **Admission Rubric (1–5 per criterion):**
+  1. Signal-to-token efficiency (concise, progressive-disclosure friendly).
+  2. Trigger clarity (narrow, accurate description; no false activations).
+  3. Measurable lift (prevents concrete failure modes rather than stating defaults).
+  4. Maintenance & portability (standard `SKILL.md`, pinned version).
+  5. Safety (audited for prompt injection and unsafe commands).
+
+### C. Curated MCP Catalog & Custom MCP Builder
+
+- **Catalog (`registry/mcps.registry.json`):** Categorized (Docs/Context, Git/Issues, Browser/E2E, Databases, Design, Observability). Every entry specifies:
+  - `trustTier`: `official` | `partner` | `community`
+  - `accessLevel`: `read-only` | `read-write`
+  - `cliAlternative`: notes when a local CLI is preferable
+  - `envVars`: placeholders only — CLI writes to `.env.example` and parameterized MCP config, never plaintext secrets.
+- **Custom MCP Builder (`sdd mcp new <name> --lang ts|py`):**
+  - Scaffolds a clean, runnable TypeScript (`@modelcontextprotocol/sdk` + Zod + Vitest) or Python (FastMCP + Pydantic + Pytest) MCP server with 1 example read-only tool, strict input/output schemas, error handling, unit test, and MCP Inspector command.
+  - Paired with the `build-custom-mcp` skill so agents follow best practices (small focused toolsets, clear schemas, safe defaults).
+
+### D. CLI Command Surface (`sdd`) & Manifest Sync
+
+- `sdd init` — Interactive setup (`--tier`, `--dry-run`, `--agent`, `--yes`). Safely works on both empty and existing repos (never blindly overwrites existing files). Writes `sdd.manifest.json`.
+- `sdd add <skill|rule|mcp> [id]` — Adds individual modules post-init and updates `sdd.manifest.json`.
+- `sdd sync` — Upgrades managed core skills/rules and `<!-- sdd:managed:start/end -->` blocks in `AGENTS.md` without clobbering project-local customizations (supports `--dry-run`).
+- `sdd check` — Validates `AGENTS.md` line budget (<150 lines), SDD doc & `OBJ-xx` completeness, absence of plaintext secrets in MCP configs, and runs project-declared verification commands.
+- `sdd mcp new <name> --lang ts|py` — Scaffolds a custom MCP server.
+- `sdd list [skills|mcps|rules]` — Displays curated entries with rubric scores, trust tiers, and token estimates.
+
+### E. Two-Level Verification & Objectives System
+
+- **Target-Project Verification Contract:**
+  - Every spec defines measurable `OBJ-xx` acceptance objectives paired with explicit proof (unit/integration test, command output, or manual check).
+  - `sdd-verify-objectives` skill + `sdd check` + optional pre-commit/agent hooks enforce that checks pass before completion.
+- **Starter-Repo CI:**
+  - Validates all `registry/*.json` against schemas.
+  - Validates `SKILL.md` frontmatter and `AGENTS.md.tmpl` line budget.
+  - Runs end-to-end CLI tests (fresh repo init, existing repo init conflict safety, add, sync preserving local edits, check, mcp new).
+  - Smoke-tests both TypeScript and Python custom MCP starter templates.
+
+## 4. Phased Implementation Roadmap
+
+| Phase | Deliverable | Done Criteria |
+| :--- | :--- | :--- |
+| Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; JSON/Zod schemas parse and validate sample manifests/registries |
+| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (Small/Standard/Heavy), `templates/rules/`, `templates/hooks/`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
+| Phase 3: Custom MCP Starters | Runnable TS & Python templates in `templates/mcp-starters/` + `build-custom-mcp` skill | Both templates install, build/typecheck, and pass unit tests cleanly |
+| Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
+| Phase 5: CI & Dogfooding | `.github/workflows/ci.yml` + run `sdd check` against this repo itself | All CI jobs green locally and ready for GitHub Actions |
+| v2+ (Post-MVP) | Stack packs (Web, Python, AI/Agents, CLI), optional LLM-judge skill eval harness, Antigravity plugin packaging | Plugs directly into `packs.registry.json` without changing core architecture |
+
+## 5. Key Engineering Guardrails to Watch During Build
+
+- **Windows compatibility:** Prefer managed file copies tracked via `sdd.manifest.json` over symlinks (symlinks often fail without Developer Mode/admin rights on Windows).
+- **Supply-chain safety for external skills:** Require pinned commit SHAs or immutable tags in `skills.registry.json` and print the source URL/ref before downloading.
+- **No context bloat by construction:** Enforce the <150-line limit on `AGENTS.md` programmatically in both repo CI and `sdd check`.
