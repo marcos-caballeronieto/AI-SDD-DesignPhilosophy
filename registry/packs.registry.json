@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28",
+  "installByDefault": false,
+  "packs": [
+    {
+      "id": "frontend-web",
+      "name": "Frontend web",
+      "description": "UI direction plus React/Next.js performance guidance for a React or Next.js project.",
+      "skills": [
+        {
+          "id": "anthropic.frontend-design",
+          "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+        },
+        {
+          "id": "vercel.react-best-practices",
+          "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+        }
+      ],
+      "compatibility": [
+        "Select this bundle only when the target project uses React or Next.js.",
+        "For other stacks, select anthropic.frontend-design individually."
+      ],
+      "selectionRationale": "Combines complementary visual-design and framework-specific performance guidance without adding either to the universal core."
+    }
+  ]
+}

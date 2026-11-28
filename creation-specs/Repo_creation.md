@@ -42,9 +42,9 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   ├── systematic-debugging/SKILL.md
 │   ├── security-baseline/SKILL.md
 │   └── build-custom-mcp/SKILL.md
-├── registry/                       # Machine-readable curated catalogs + Zod/JSON schemas
+├── registry/                       # Machine-readable curated catalogs + schemas
 │   ├── schemas/                    # Schemas for skills, mcps, packs, and sdd.manifest.json
-│   ├── skills.registry.json        # Core skills + catalog of vetted, opt-in third-party skills
+│   ├── skills.registry.json        # Reviewed, pinned, opt-in third-party skills
 │   ├── mcps.registry.json          # Categorized MCPs (trust tier, risk level, env vars, CLI alt)
 │   └── packs.registry.json         # universal-core + opt-in third-party skill bundles; stack packs later
 ├── cli/                            # TypeScript/Node.js CLI (`sdd`)
@@ -97,8 +97,9 @@ sdd/
 ### B. Skills Management & Evaluation Rubric
 
 - **In-repo core skills (7 in v1):** Own the SDD lifecycle (both **Option 1: MVP + `FEATURES.md` inventory** and **Option 2: per-feature folder** workflows in `sdd-interview-and-spec` and `sdd-plan-and-tasks`), objective verification, debugging, review, security baseline, and custom MCP creation.
-- **Curated third-party skill catalog (`registry/skills.registry.json`):** Catalog entries are selectable, but none are installed by default. Install an individual skill only after explicit user selection, from a pinned commit/tag (never floating `main`). Entries include estimated token footprint, trigger scope, source trust, and rubric score.
-- **Optional third-party skill bundles (`registry/packs.registry.json`):** Offer curated combinations such as `basic` or `frontend` as provisional examples. Bundles contain only third-party catalog entries; the first-party `universal-core` remains separate and its default behavior is unchanged. Do not install a bundle unless the user explicitly selects it; determine names and contents after external-skill research.
+- **Curated third-party skill catalog (`registry/skills.registry.json`):** The initial reviewed choices are UI/UX design (`anthropic.frontend-design`), React/Next.js performance (`vercel.react-best-practices`), and AI-enabled GitHub Actions security (`trailofbits.agentic-actions-auditor`). They are pinned, include license and compatibility notes plus rubric scores, and are not installed by default.
+- **Optional third-party skill bundle (`registry/packs.registry.json`):** `frontend-web` combines the UI/UX and React/Next.js skills and is compatible only with React/Next.js projects. The security skill remains a separate choice. Bundles contain only third-party catalog entries; the first-party `universal-core` remains separate and its default behavior is unchanged.
+- **“Other” discovery choice (`registry/README.md`):** Use a skill finder as a discovery-only helper, review candidates against the same source, license, compatibility, pin, and safety requirements, and wait for explicit user approval before adding, adapting, or installing. The finder itself is below the admission bar and is not an installable catalog entry.
 - **Admission Rubric (1–5 per criterion):**
   1. Signal-to-token efficiency (concise, progressive-disclosure friendly).
   2. Trigger clarity (narrow, accurate description; no false activations).

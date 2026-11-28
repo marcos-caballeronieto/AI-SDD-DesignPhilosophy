@@ -2,7 +2,7 @@
 
 A starting point for AI-assisted, Spec-Driven Development (SDD). The project aims to provide a curated source of reusable agent instructions, skills, templates, deterministic checks, and Model Context Protocol (MCP) resources, so each project can adopt only the support it needs.
 
-> **Project status:** This repository is in its initial design stage. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md). The first-party core skills are available in [skills/](./skills/); the CLI, templates, registries, and CI described in the architecture are not yet implemented.
+> **Project status:** The first-party core skills are available in [skills/](./skills/), and the reviewed opt-in third-party choices and `frontend-web` bundle are listed in [registry/](./registry/). The CLI, project templates, MCP catalog, and CI described in the architecture are not yet implemented. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
 
 ## Design principles
 
@@ -40,7 +40,7 @@ Each specification should define measurable `OBJ-xx` acceptance objectives and s
 
 ## Getting started
 
-There is no installer or CLI to run yet. To review the project vision and planned implementation in detail, start with [Repo_creation.md](./creation-specs/Repo_creation.md).
+There is no installer or CLI to run yet. To review the available core skills and optional third-party choices, start with [skills/README.md](./skills/README.md) and [registry/README.md](./registry/README.md). For the project vision and planned implementation, see [Repo_creation.md](./creation-specs/Repo_creation.md).
 
 ## Roadmap
 

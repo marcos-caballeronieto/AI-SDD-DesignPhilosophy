@@ -2,9 +2,9 @@
 
 ## Status and source
 
-This document defines requirements for the seven first-party core skills and a later phase for finding and evaluating external skills. The authored skills are indexed in [skills/README.md](../../skills/README.md).
+This document defines requirements for the seven first-party core skills and the curated third-party catalog. The authored skills are indexed in [skills/README.md](../../skills/README.md).
 
-The source architecture is in [Repo_creation.md](../Repo_creation.md). The categorized external-skill research and provisional shortlist are in [skill-list.md](../skill-list.md). Scoped-rule requirements are in [rules_spec.md](./rules_spec.md).
+The source architecture is in [Repo_creation.md](../Repo_creation.md). The official third-party catalog and bundle are in [registry/](../../registry/); categorized research and deferred candidates are in [skill-list.md](../skill-list.md). Scoped-rule requirements are in [rules_spec.md](./rules_spec.md).
 
 ## Purpose
 
@@ -24,11 +24,11 @@ Create a small, portable collection of progressive-disclosure `SKILL.md` resourc
 - First-party sources in this repository live under `skills/<skill-id>/SKILL.md`; when copied into a target project, they belong under `.agents/skills/<skill-id>/SKILL.md`.
 - Skills contain task-specific procedures and expertise; they do not replace universal rules or deterministic enforcement.
 - First-party core handling remains governed by the existing `universal-core` design; this change does not alter its default behavior.
-- Optional third-party skills are listed in a curated, selectable catalog. Catalog inclusion does not install or enable a skill.
+- Optional third-party skills and bundles are listed in `registry/skills.registry.json` and `registry/packs.registry.json`, with their contracts in `registry/schemas/`. Catalog inclusion does not install or enable a skill.
 - No third-party skill or third-party bundle is installed by default. Installation requires explicit user selection of individual catalog entries or an opt-in bundle.
-- Optional bundles contain third-party catalog entries only; first-party core skills remain separate. Names such as `basic` and `frontend` are provisional, and their contents are determined after research.
-- External skill discovery and evaluation have an initial research snapshot in `skill-list.md`; its shortlist is provisional, not an approved catalog or installation selection.
-- Do not fetch or install external skills or add them to the catalog as part of drafting this spec.
+- Optional bundles contain third-party catalog entries only; first-party core skills remain separate. The current `frontend-web` bundle is limited to React/Next.js projects.
+- The menu's final “Other” option uses a skill finder for discovery only. Candidates must be source-reviewed, pinned, meet the same admission bar, and be explicitly approved before they are added, adapted, or installed. The finder itself is below the admission bar and is not an installable catalog entry.
+- Do not fetch, install, or execute external skill content while documenting catalog policies. Any future selection must follow the review and approval process below.
 
 ## Shared authoring requirements
 
@@ -144,13 +144,14 @@ The catalog is a selection surface, not an installation manifest. It may list re
 - Support selection of a single third-party catalog skill or an explicitly selected bundle.
 - Keep third-party entries separate from the first-party `universal-core`; do not add third-party skills to the core baseline.
 - Before applying a selection, show the selected skill IDs, pinned sources/versions, and bundle contents. A bundle selection is an explicit opt-in to its listed skills; do not silently add unlisted dependencies.
-- Define bundles as curated sets of third-party catalog IDs. Record the bundle's purpose, included IDs and pinned refs, compatibility notes, and selection rationale.
-- Do not install any bundle by default. The names `basic`, `frontend`, and similar are examples only until research determines whether they are useful and what they contain.
-- Keep the exact selection command and bundle metadata schema for the CLI/registry implementation decision.
+- Define bundles as curated sets of third-party catalog IDs. Record the bundle's purpose, included IDs and pinned refs, compatibility notes, and selection rationale in the pack registry.
+- The current `frontend-web` bundle combines `anthropic.frontend-design` and `vercel.react-best-practices` and is valid only for React/Next.js projects. The AI-enabled CI security skill is a separate individual choice.
+- Do not install any bundle by default. A bundle selection opts in only to its listed, pinned entries and does not authorize unlisted dependencies.
+- The final menu choice is “Other”: use the finder to discover, not to install. Treat its output as leads, independently review candidates, present the exact proposal, and wait for explicit user approval before adding, adapting, or installing.
 
-## Later phase: external skill discovery and evaluation
+## Third-party skill discovery and evaluation
 
-After defining or authoring the core skills, conduct a separate, source-verified search for strong third-party skills across these categories:
+The initial source-verified search is recorded in [skill-list.md](../skill-list.md). Continue to refresh candidates and source pins before any catalog change across these categories:
 
 - SDD planning and interviewing
 - Testing, review, and debugging
@@ -160,7 +161,7 @@ After defining or authoring the core skills, conduct a separate, source-verified
 - UI/UX and design
 - Integrations and MCP
 
-Use [skill-list.md](../skill-list.md) for unvetted search leads and the provisional source-reviewed comparison. Verify each candidate's actual source, author/project, supported format, maintenance state, immutable version, license/usage terms, and safety again before considering it for the catalog. Do not select solely by name.
+Use [skill-list.md](../skill-list.md) for unvetted search leads, the source-reviewed comparison, and candidate dispositions. Verify each candidate's actual source, author/project, supported format, maintenance state, immutable version, license/usage terms, and safety again before considering it for the catalog. Do not select solely by name.
 
 ### Admission rubric
 
@@ -172,25 +173,24 @@ Score each candidate from 1 to 5 on:
 4. **Maintenance and portability** — maintained source, standard `SKILL.md`, and a pin-able version.
 5. **Safety** — reviewed for prompt injection, risky instructions, and unsafe commands.
 
-Record source trust, trigger scope, estimated token footprint, pinned commit/tag, rubric scores, and the decision rationale. Add or install a third-party skill only after explicit selection and only from a pinned, reviewed source; never depend on floating `main`.
+Record source trust, trigger scope, estimated token footprint, pinned commit/tag, rubric scores, and the decision rationale. The adopted admission bar is at least 20/25 overall and at least 4/5 for safety, with no unresolved critical safety or licensing concern. Add or install a third-party skill only after explicit selection and only from a pinned, reviewed source; never depend on floating `main`.
 
-The phase must produce a reviewed candidate comparison and explicit accept/reject/defer decisions. The initial comparison and dispositions are recorded in `skill-list.md`; re-verify sources and pins before catalog admission. Accepted entries may be offered individually or included in opt-in bundles, but acceptance into the catalog does not mean installation. A proposed numeric admission cutoff is recorded in `skill-list.md` and remains subject to human approval before populating the external catalog.
+The initial comparison and accept/reject/defer decisions are recorded in `skill-list.md`; re-verify sources and pins before catalog updates. Accepted entries may be offered individually or in opt-in bundles, but acceptance into the catalog does not mean installation. The Vercel `find-skills` source may support the “Other” discovery flow only; it is below the admission bar and its install/update instructions are not to be run as part of discovery.
 
 ## Acceptance criteria for this spec
 
 - [x] The seven first-party skills and their distinct purposes, triggers, capabilities, and outputs are specified and authored.
 - [x] Both MVP + feature-inventory and per-feature workflows are covered by the SDD skills.
 - [x] Skill format, progressive disclosure, portability, safety, and evidence expectations are defined and applied.
-- [ ] Third-party skills are cataloged for explicit selection; neither individual third-party skills nor bundles are installed by default.
-- [ ] Optional bundles contain third-party skills only; first-party `universal-core` behavior remains separate and unchanged.
-- [ ] Bundle names such as `basic` and `frontend` are provisional, with composition deferred until research.
-- [x] External research covers the agreed categories and rubric, and distinguishes unvetted leads from provisional source-reviewed candidates in `skill-list.md`.
-- [x] External research uses primary-source verification and immutable commit references for the provisional shortlist; no candidates were installed.
-- [x] Open decisions, including the numeric external-skill admission cutoff, are called out rather than invented.
+- [x] Third-party skills are cataloged for explicit selection; neither individual third-party skills nor bundles are installed by default.
+- [x] Optional bundles contain third-party skills only; first-party `universal-core` behavior remains separate and unchanged.
+- [x] The `frontend-web` bundle has a defined composition and React/Next.js compatibility constraint; AI-enabled CI security remains a separate individual choice.
+- [x] The “Other” discovery flow requires source review, the adopted admission threshold, and explicit approval before adding, adapting, or installing a candidate.
+- [x] External research covers the agreed categories and rubric, and distinguishes unvetted leads from source-reviewed candidates and dispositions in `skill-list.md`.
+- [x] External research uses primary-source verification and immutable commit references for catalog entries; no external skills were installed.
+- [x] The numeric external-skill admission cutoff is approved and recorded; the machine-readable registry and schemas are defined.
 
 ## Open decisions for implementation
 
-- Approve or revise the proposed numeric pass threshold and mandatory minimum rubric scores before adding external skills to a registry.
-- Confirm each skill's final metadata schema and target-agent discovery requirements when the implementation format is adopted.
-- Define the bundle/catalog schema, bundle composition and compatibility policy, and the CLI selection flow before implementing optional third-party bundles.
+- Define the future CLI's exact selection commands, target-agent copy behavior, and validation of installed content against pins and licenses.
 - Verify commands and starter templates against the repository state when the skills are authored; this spec does not assert that they already exist.

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-28",
+  "admissionPolicy": {
+    "minimumTotalScore": 20,
+    "minimumSafetyScore": 4,
+    "explicitSelectionRequired": true,
+    "installByDefault": false
+  },
+  "skills": [
+    {
+      "id": "anthropic.frontend-design",
+      "name": "frontend-design",
+      "publisher": "Anthropic",
+      "sourceTrust": "official-publisher",
+      "source": {
+        "repository": "https://github.com/anthropics/skills",
+        "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+        "directory": "skills/frontend-design"
+      },
+      "license": "Apache-2.0",
+      "licenseFile": "skills/frontend-design/LICENSE.txt",
+      "trigger": "Designing a new interface or reshaping an existing one when visual direction is part of the task.",
+      "compatibility": [
+        "Cross-stack UI/UX guidance; follow the target project's framework and design conventions."
+      ],
+      "estimatedSkillTokens": 2350,
+      "rubric": {
+        "signalToTokenEfficiency": 4,
+        "triggerClarity": 5,
+        "measurableLift": 3,
+        "maintenanceAndPortability": 5,
+        "safety": 4,
+        "total": 21
+      },
+      "notes": [
+        "Visual quality remains partly subjective; this skill does not guarantee a design outcome."
+      ]
+    },
+    {
+      "id": "vercel.react-best-practices",
+      "name": "react-best-practices",
+      "publisher": "Vercel Engineering",
+      "sourceTrust": "official-publisher",
+      "source": {
+        "repository": "https://github.com/vercel-labs/agent-skills",
+        "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+        "directory": "skills/react-best-practices"
+      },
+      "license": "MIT",
+      "licenseEvidence": "The skill's SKILL.md frontmatter declares MIT.",
+      "trigger": "Writing, reviewing, or refactoring React or Next.js code for performance.",
+      "compatibility": [
+        "React or Next.js projects only."
+      ],
+      "estimatedSkillTokens": 1810,
+      "rubric": {
+        "signalToTokenEfficiency": 5,
+        "triggerClarity": 5,
+        "measurableLift": 4,
+        "maintenanceAndPortability": 5,
+        "safety": 4,
+        "total": 23
+      },
+      "notes": [
+        "Stack-specific; do not apply to projects that do not use React or Next.js."
+      ]
+    },
+    {
+      "id": "trailofbits.agentic-actions-auditor",
+      "name": "agentic-actions-auditor",
+      "publisher": "Trail of Bits",
+      "sourceTrust": "established-specialist-publisher",
+      "source": {
+        "repository": "https://github.com/trailofbits/skills",
+        "commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+        "directory": "plugins/agentic-actions-auditor/skills/agentic-actions-auditor"
+      },
+      "license": "CC BY-SA 4.0",
+      "licenseFile": "LICENSE",
+      "trigger": "Auditing GitHub Actions workflows that invoke AI coding agents.",
+      "compatibility": [
+        "GitHub Actions workflows with AI-agent integrations only."
+      ],
+      "estimatedSkillTokens": 5440,
+      "rubric": {
+        "signalToTokenEfficiency": 4,
+        "triggerClarity": 5,
+        "measurableLift": 5,
+        "maintenanceAndPortability": 2,
+        "safety": 4,
+        "total": 20
+      },
+      "notes": [
+        "Install only for projects that use AI agents in GitHub Actions.",
+        "Review and preserve CC BY-SA 4.0 attribution and share-alike terms when copying or adapting the skill and its supporting resources."
+      ]
+    }
+  ]
+}
