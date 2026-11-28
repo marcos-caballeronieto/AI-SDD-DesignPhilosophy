@@ -23,7 +23,8 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   └── agent-adapters.md           # Antigravity-native setup + optional cross-agent adapters
 ├── templates/
 │   ├── sdd/
-│   │   ├── small/                  # BRIEF.md (problem, scope, acceptance checklist)
+│   │   ├── project/                # FEATURES.md (MVP, planned & candidate/possible feature catalog)
+│   │   ├── small/                  # BRIEF.md (reusable for MVP or per-feature folder)
 │   │   ├── standard/               # 01-SPEC.md, 02-PLAN.md, 03-TASKS.md, VERIFICATION.md
 │   │   └── heavy/                  # + ADRS/000-template.md, 04-RISKS-AND-SECURITY.md
 │   ├── rules/
@@ -51,7 +52,7 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   ├── tsconfig.json
 │   ├── src/
 │   │   ├── index.ts                # CLI entrypoint
-│   │   ├── commands/               # init, add, sync, check, list, mcp-new
+│   │   ├── commands/               # init, feature, add, sync, check, list, mcp-new
 │   │   ├── core/                   # manifest, managed-block merger, pinned fetcher, adapters
 │   │   └── ui/                     # Interactive prompts
 │   └── test/                       # Unit + end-to-end scaffolding tests (fresh & existing repos)
@@ -64,13 +65,38 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 
 Default loop in scaffolded projects: `Spec → Plan → [Human Approval Gate] → Tasks → Implement + Self-Verify → Review`
 
+#### Two Spec-Planning Options (Scopes)
+
+The spec-planning loop supports two explicit modes, selectable via CLI or the `sdd-interview-and-spec` / `sdd-plan-and-tasks` skills:
+
+1. **Option 1 — Project MVP + Feature Inventory (`mvp` mode):**
+   - Defines the initial **MVP** spec and plan inside `sdd/mvp/` (scoped strictly to what ships first).
+   - Produces and maintains `sdd/FEATURES.md`, a structured master catalog of **all features the project will have (MVP & planned) and may possibly have (candidate/future ideas)** — capturing feature IDs (`FEAT-01..N`), classification (`mvp` | `planned` | `possible` | `deferred`), status (`idea` | `speccing` | `in-progress` | `done`), dependencies, target tier, and a link to each feature's folder.
+2. **Option 2 — Per-Feature Spec & Plan (`feature` mode):**
+   - Runs the full spec-planning loop for an individual feature (picked from `sdd/FEATURES.md` or newly proposed) inside its own dedicated folder: `sdd/features/<feature-slug>/` (e.g., `sdd/features/001-user-auth/`).
+   - Keeps that feature's spec, plan, tasks, `OBJ-xx` objectives, and verification isolated from the rest of the project, while updating its status and folder link in `sdd/FEATURES.md`.
+
+Target project SDD folder layout:
+
+```text
+sdd/
+├── FEATURES.md                     # Master catalog: MVP, planned, and possible/candidate features
+├── mvp/                            # Option 1: MVP spec, plan, tasks & verification
+└── features/
+    └── <feature-slug>/             # Option 2: Isolated per-feature spec, plan, tasks & verification
+```
+
+#### Document Tiers (Selectable Independently for MVP & Each Feature)
+
+`sdd/mvp/` and every `sdd/features/<feature-slug>/` independently select the tier matching its complexity:
+
 - **Small tier:** Collapses Spec + Plan into a single `BRIEF.md` with a concise acceptance checklist.
 - **Standard tier (default):** Separate `01-SPEC.md` (with numbered objectives `OBJ-01..N`), `02-PLAN.md` (architecture, file map, verification commands), human approval checkpoint, `03-TASKS.md`, and `VERIFICATION.md`.
 - **Heavy tier:** Adds Architecture Decision Records (`ADRS/`), `04-RISKS-AND-SECURITY.md` (threat model, rollback strategy), and milestone gates.
 
 ### B. Skills Management & Evaluation Rubric
 
-- **In-repo core skills (7 in v1):** Own the SDD lifecycle, objective verification, debugging, review, security baseline, and custom MCP creation.
+- **In-repo core skills (7 in v1):** Own the SDD lifecycle (both **Option 1: MVP + `FEATURES.md` inventory** and **Option 2: per-feature folder** workflows in `sdd-interview-and-spec` and `sdd-plan-and-tasks`), objective verification, debugging, review, security baseline, and custom MCP creation.
 - **Curated external skills (`registry/skills.registry.json`):** Downloaded on demand from pinned commits/tags (never floating `main`), annotated with estimated token footprint, trigger scope, source trust, and rubric score.
 - **Admission Rubric (1–5 per criterion):**
   1. Signal-to-token efficiency (concise, progressive-disclosure friendly).
@@ -92,22 +118,23 @@ Default loop in scaffolded projects: `Spec → Plan → [Human Approval Gate] �
 
 ### D. CLI Command Surface (`sdd`) & Manifest Sync
 
-- `sdd init` — Interactive setup (`--tier`, `--dry-run`, `--agent`, `--yes`). Safely works on both empty and existing repos (never blindly overwrites existing files). Writes `sdd.manifest.json`.
+- `sdd init` — Interactive setup (`--mode mvp|feature`, `--tier`, `--dry-run`, `--agent`, `--yes`). Defaults to initializing `sdd/mvp/` + `sdd/FEATURES.md`. Safely works on both empty and existing repos (never blindly overwrites existing files). Writes `sdd.manifest.json`.
+- `sdd feature new <slug> [--tier small|standard|heavy]` — Scaffolds a dedicated per-feature folder at `sdd/features/<slug>/` using the chosen tier templates and registers/links it in `sdd/FEATURES.md`.
 - `sdd add <skill|rule|mcp> [id]` — Adds individual modules post-init and updates `sdd.manifest.json`.
 - `sdd sync` — Upgrades managed core skills/rules and `<!-- sdd:managed:start/end -->` blocks in `AGENTS.md` without clobbering project-local customizations (supports `--dry-run`).
-- `sdd check` — Validates `AGENTS.md` line budget (<150 lines), SDD doc & `OBJ-xx` completeness, absence of plaintext secrets in MCP configs, and runs project-declared verification commands.
+- `sdd check` — Validates `AGENTS.md` line budget (<150 lines), `sdd/FEATURES.md`, `sdd/mvp/`, and all `sdd/features/*/` folders for SDD doc & `OBJ-xx` completeness, absence of plaintext secrets in MCP configs, and runs project-declared verification commands.
 - `sdd mcp new <name> --lang ts|py` — Scaffolds a custom MCP server.
 - `sdd list [skills|mcps|rules]` — Displays curated entries with rubric scores, trust tiers, and token estimates.
 
 ### E. Two-Level Verification & Objectives System
 
 - **Target-Project Verification Contract:**
-  - Every spec defines measurable `OBJ-xx` acceptance objectives paired with explicit proof (unit/integration test, command output, or manual check).
+  - Every spec (in `sdd/mvp/` or any `sdd/features/<feature-slug>/`) defines measurable `OBJ-xx` acceptance objectives paired with explicit proof (unit/integration test, command output, or manual check).
   - `sdd-verify-objectives` skill + `sdd check` + optional pre-commit/agent hooks enforce that checks pass before completion.
 - **Starter-Repo CI:**
   - Validates all `registry/*.json` against schemas.
   - Validates `SKILL.md` frontmatter and `AGENTS.md.tmpl` line budget.
-  - Runs end-to-end CLI tests (fresh repo init, existing repo init conflict safety, add, sync preserving local edits, check, mcp new).
+  - Runs end-to-end CLI tests (fresh repo init, existing repo init conflict safety, `feature new`, add, sync preserving local edits, check, mcp new).
   - Smoke-tests both TypeScript and Python custom MCP starter templates.
 
 ## 4. Phased Implementation Roadmap
@@ -115,9 +142,9 @@ Default loop in scaffolded projects: `Spec → Plan → [Human Approval Gate] �
 | Phase | Deliverable | Done Criteria |
 | :--- | :--- | :--- |
 | Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; JSON/Zod schemas parse and validate sample manifests/registries |
-| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (Small/Standard/Heavy), `templates/rules/`, `templates/hooks/`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
+| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/`, `templates/hooks/`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
 | Phase 3: Custom MCP Starters | Runnable TS & Python templates in `templates/mcp-starters/` + `build-custom-mcp` skill | Both templates install, build/typecheck, and pass unit tests cleanly |
-| Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
+| Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `feature new`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
 | Phase 5: CI & Dogfooding | `.github/workflows/ci.yml` + run `sdd check` against this repo itself | All CI jobs green locally and ready for GitHub Actions |
 | v2+ (Post-MVP) | Stack packs (Web, Python, AI/Agents, CLI), optional LLM-judge skill eval harness, Antigravity plugin packaging | Plugs directly into `packs.registry.json` without changing core architecture |
 
