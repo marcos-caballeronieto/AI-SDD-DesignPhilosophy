@@ -4,7 +4,7 @@
 
 This document defines requirements for the seven first-party core skills and a later phase for finding and evaluating external skills. The authored skills are indexed in [skills/README.md](../../skills/README.md).
 
-The source architecture is in [Repo_creation.md](../Repo_creation.md). The current unvetted external-skill name list is [skill-list.md](../skill-list.md). Scoped-rule requirements are in [rules_spec.md](./rules_spec.md).
+The source architecture is in [Repo_creation.md](../Repo_creation.md). The categorized external-skill research and provisional shortlist are in [skill-list.md](../skill-list.md). Scoped-rule requirements are in [rules_spec.md](./rules_spec.md).
 
 ## Purpose
 
@@ -27,8 +27,8 @@ Create a small, portable collection of progressive-disclosure `SKILL.md` resourc
 - Optional third-party skills are listed in a curated, selectable catalog. Catalog inclusion does not install or enable a skill.
 - No third-party skill or third-party bundle is installed by default. Installation requires explicit user selection of individual catalog entries or an opt-in bundle.
 - Optional bundles contain third-party catalog entries only; first-party core skills remain separate. Names such as `basic` and `frontend` are provisional, and their contents are determined after research.
-- External skill discovery and evaluation are a later phase. Names in `skill-list.md` are unvetted candidates, not approved dependencies or recommendations.
-- Do not fetch, install, or endorse external skills as part of drafting this spec.
+- External skill discovery and evaluation have an initial research snapshot in `skill-list.md`; its shortlist is provisional, not an approved catalog or installation selection.
+- Do not fetch or install external skills or add them to the catalog as part of drafting this spec.
 
 ## Shared authoring requirements
 
@@ -160,7 +160,7 @@ After defining or authoring the core skills, conduct a separate, source-verified
 - UI/UX and design
 - Integrations and MCP
 
-Use the names in [skill-list.md](../skill-list.md) as candidate search leads only. Verify each candidate's actual source, author/project, supported format, maintenance state, immutable version, license/usage terms, and safety before considering it for the catalog. Do not select solely by name.
+Use [skill-list.md](../skill-list.md) for unvetted search leads and the provisional source-reviewed comparison. Verify each candidate's actual source, author/project, supported format, maintenance state, immutable version, license/usage terms, and safety again before considering it for the catalog. Do not select solely by name.
 
 ### Admission rubric
 
@@ -174,7 +174,7 @@ Score each candidate from 1 to 5 on:
 
 Record source trust, trigger scope, estimated token footprint, pinned commit/tag, rubric scores, and the decision rationale. Add or install a third-party skill only after explicit selection and only from a pinned, reviewed source; never depend on floating `main`.
 
-The phase must produce a reviewed candidate comparison and explicit accept/reject/defer decisions. Accepted entries may be offered individually or included in opt-in bundles, but acceptance into the catalog does not mean installation. The rubric does not yet define a numeric admission cutoff; decide and document that threshold before populating the external catalog.
+The phase must produce a reviewed candidate comparison and explicit accept/reject/defer decisions. The initial comparison and dispositions are recorded in `skill-list.md`; re-verify sources and pins before catalog admission. Accepted entries may be offered individually or included in opt-in bundles, but acceptance into the catalog does not mean installation. A proposed numeric admission cutoff is recorded in `skill-list.md` and remains subject to human approval before populating the external catalog.
 
 ## Acceptance criteria for this spec
 
@@ -184,13 +184,13 @@ The phase must produce a reviewed candidate comparison and explicit accept/rejec
 - [ ] Third-party skills are cataloged for explicit selection; neither individual third-party skills nor bundles are installed by default.
 - [ ] Optional bundles contain third-party skills only; first-party `universal-core` behavior remains separate and unchanged.
 - [ ] Bundle names such as `basic` and `frontend` are provisional, with composition deferred until research.
-- [x] External research is a later phase, includes the agreed categories and rubric, and treats `skill-list.md` entries as unvetted candidates.
-- [ ] External sourcing requires verification and immutable pins; this spec does not fetch or install candidates.
-- [ ] Open decisions, including the numeric external-skill admission cutoff, are called out rather than invented.
+- [x] External research covers the agreed categories and rubric, and distinguishes unvetted leads from provisional source-reviewed candidates in `skill-list.md`.
+- [x] External research uses primary-source verification and immutable commit references for the provisional shortlist; no candidates were installed.
+- [x] Open decisions, including the numeric external-skill admission cutoff, are called out rather than invented.
 
 ## Open decisions for implementation
 
-- Decide the numeric pass threshold and any mandatory minimum rubric scores before adding external skills to a registry.
+- Approve or revise the proposed numeric pass threshold and mandatory minimum rubric scores before adding external skills to a registry.
 - Confirm each skill's final metadata schema and target-agent discovery requirements when the implementation format is adopted.
 - Define the bundle/catalog schema, bundle composition and compatibility policy, and the CLI selection flow before implementing optional third-party bundles.
 - Verify commands and starter templates against the repository state when the skills are authored; this spec does not assert that they already exist.

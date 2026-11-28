@@ -18,4 +18,4 @@ These files are the curated source in this repository. When copied into a target
 
 ## Third-party skills
 
-No third-party skills are currently reviewed, recommended, installed, or enabled. Names in [the candidate list](../creation-specs/skill-list.md) are unvetted research leads only. External skills must be source-verified, safety-reviewed, pinned to an immutable ref, and explicitly selected before they can be added or installed.
+The [third-party research list](../creation-specs/skill-list.md) contains a provisional shortlist and categorized dispositions. No third-party skills are approved in the registry, installed, or enabled. External skills still require source and safety review, an immutable pin, and explicit selection before installation.
