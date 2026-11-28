@@ -2,7 +2,7 @@
 
 ## Status and source
 
-This document specifies the initial set of scoped rules. Skills are explicitly out of scope and will be planned separately.
+This document specifies the four initial domain-scoped rules and an additional meta-rule for authoring scoped rules. Skills are explicitly out of scope and will be planned separately.
 
 The architectural source is [Repo_creation.md](../Repo_creation.md). The repository's always-on policy is in [AGENTS.md](../../AGENTS.md).
 
@@ -13,7 +13,7 @@ Define concise, stack-neutral instructions for recurring work that should be loa
 ## Scope and constraints
 
 - Canonical rule files live under `.agents/rules/` as portable Markdown.
-- The v1 rule set is `sdd-gates.md`, `testing.md`, `git-hygiene.md`, and `security.md`.
+- The four v1 domain rules are `sdd-gates.md`, `testing.md`, `git-hygiene.md`, and `security.md`. A separate `rule-creator.md` meta-rule is planned to guide authorship of scoped rules; it is not a fifth domain rule.
 - Activate a rule only when its topic is relevant. Use metadata supported by the target agent where available, without making agent-specific syntax a requirement of the canonical rule body.
 - Create thin agent-specific adapters only when requested.
 - Keep v1 universal-core and stack-neutral. Defer language/framework-specific conventions to future stack packs.
@@ -74,6 +74,25 @@ Define concise, stack-neutral instructions for recurring work that should be loa
 - Surface security concerns and unresolved assumptions. Do not claim security guarantees based solely on agent review.
 - Reserve comprehensive threat modeling and rollback analysis for Heavy-tier artifacts or a separately invoked security skill.
 
+### Rule creator — planned `.agents/rules/rule-creator.md`
+
+**Purpose:** Guide an agent or human through creating or revising a focused, portable scoped rule. This is authoring guidance, not a generator, installer, or skill.
+
+**When to activate:** A task explicitly creates, edits, reviews, or reorganizes files under `.agents/rules/`, or updates the scoped-rule activation index.
+
+**Required guidance:**
+
+- First decide whether the need belongs in an always-on instruction, a scoped rule, a skill, or a deterministic check. Keep this rule focused on authoring scoped rules; link to other resources when their detailed workflows exist.
+- Identify the concrete problem the rule addresses, its intended audience, and a narrow activation trigger. Avoid rules that load for unrelated tasks or merely restate general agent behavior.
+- Inspect the existing rules and activation index before drafting. Extend or link to existing guidance rather than duplicating it; identify overlaps and resolve conflicts.
+- Write concise, portable Markdown using a consistent structure: purpose, activation trigger, actionable guidance, verification/escalation, and related resources when available.
+- Distinguish requirements from recommendations and agent permissions. Never present prose as deterministic enforcement or claim unavailable resources are installed.
+- Update the activation index when adding or renaming a rule. Ensure its trigger description matches the rule and links resolve.
+- Check consistency with `AGENTS.md` and applicable project instructions. Ask focused questions when unresolved choices materially affect behavior, safety, or scope.
+- Keep this guidance itself scoped to rule-authoring tasks; it must not be loaded for unrelated implementation work.
+
+**Out of scope:** Automatically generating, installing, or activating rules; authoring skills; defining stack-specific rules; or changing agent-specific adapters unless requested.
+
 ## Shared rule format
 
 Each rule should be short and self-contained, and make these items clear:
@@ -93,20 +112,22 @@ Use portable Markdown for the canonical content. Any supported metadata should m
 - Detailed SDD document templates or comprehensive security threat modeling.
 - Deterministic enforcement implemented only as prose.
 - Agent-specific adapters unless requested.
+- Implementing the planned `.agents/rules/rule-creator.md`; this document only specifies its scope and requirements.
 
 ## Acceptance criteria
 
-- [ ] The v1 set contains exactly the four agreed rules: SDD gates, testing, Git hygiene, and security.
-- [ ] Each rule has a narrow activation trigger and is not intended to load for unrelated tasks.
-- [ ] Canonical rule bodies are portable Markdown, stack-neutral, and do not require agent-specific syntax.
-- [ ] SDD gate guidance aligns with the tier and approval policies in `AGENTS.md`; objective guidance specifies measurable acceptance and evidence.
-- [ ] Testing guidance requires relevant tests for behavior changes where practical, follows project commands, and does not require tests for docs-only edits.
-- [ ] Git guidance preserves pre-existing changes; documents commit-message conventions and branch recommendations; and disallows unrequested commits, pushes, branch changes, merges, and history rewrites.
-- [ ] Security guidance is a relevant-change baseline; deeper threat modeling stays in Heavy-tier artifacts or a separate skill.
-- [ ] Rules do not duplicate Always-on content or detailed template/skill procedures.
-- [ ] Verification, enforcement, and unavailable resources are represented accurately; no prose-only rule is described as deterministic enforcement.
-- [ ] No skills are designed or drafted as part of this rules spec.
+- [x] The four domain rules are SDD gates, testing, Git hygiene, and security; the rule creator is a separate meta-rule.
+- [x] Each implemented domain rule has a narrow activation trigger and is not intended to load for unrelated tasks.
+- [x] Canonical rule bodies are portable Markdown, stack-neutral, and do not require agent-specific syntax.
+- [x] SDD gate guidance aligns with the tier and approval policies in `AGENTS.md`; objective guidance specifies measurable acceptance and evidence.
+- [x] Testing guidance requires relevant tests for behavior changes where practical, follows project commands, and does not require tests for docs-only edits.
+- [x] Git guidance preserves pre-existing changes; documents commit-message conventions and branch recommendations; and disallows unrequested commits, pushes, branch changes, merges, and history rewrites.
+- [x] Security guidance is a relevant-change baseline; deeper threat modeling stays in Heavy-tier artifacts or a separate skill.
+- [x] Rules do not duplicate Always-on content or detailed template/skill procedures.
+- [x] Verification, enforcement, and unavailable resources are represented accurately; no prose-only rule is described as deterministic enforcement.
+- [x] No skills are designed or drafted as part of this rules spec.
+- [x] The rule-creator plan specifies its future path, purpose, trigger, authoring workflow, boundaries, and index-maintenance requirements.
 
 ## Open decisions
 
-No blocking decisions remain for drafting the four initial rule files. Exact trigger metadata and links to templates, skills, and checks can be finalized as those resources are implemented.
+The four domain rules and their activation index are implemented and meet the checked criteria. The planned rule-creator meta-rule is specified above but has not been authored; it should be added at `.agents/rules/rule-creator.md` and listed in the activation index when that implementation is requested. Exact trigger metadata and links to templates, skills, and checks can be finalized as those resources become available.
