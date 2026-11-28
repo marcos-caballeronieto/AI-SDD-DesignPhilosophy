@@ -2,7 +2,7 @@
 
 A starting point for AI-assisted, Spec-Driven Development (SDD). The project aims to provide a curated source of reusable agent instructions, skills, templates, deterministic checks, and Model Context Protocol (MCP) resources, so each project can adopt only the support it needs.
 
-> **Project status:** This repository is in its initial design stage. The architecture and planned deliverables are described in [Repo_creation.md](./Repo_creation.md); the CLI, templates, skills, registries, and CI described there are not yet implemented.
+> **Project status:** This repository is in its initial design stage. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md). The first-party core skills are available in [skills/](./skills/); the CLI, templates, registries, and CI described in the architecture are not yet implemented.
 
 ## Design principles
 
@@ -18,7 +18,7 @@ A starting point for AI-assisted, Spec-Driven Development (SDD). The project aim
 The project is organized around four layers:
 
 1. **Always-on rules**: concise universal instructions, SDD workflow guidance, and pointers to relevant checks.
-2. **Scoped rules and skills**: progressive-disclosure guidance for tasks or technologies that need it.
+2. **Scoped rules and skills**: progressive-disclosure guidance for tasks or technologies that need it. The [core skills index](./skills/README.md) lists the available first-party skills.
 3. **Deterministic guardrails**: scripts and hooks that enforce objective checks.
 4. **MCP integrations**: a curated catalog and custom-server starters for cases that need external services or stateful integrations.
 
@@ -40,7 +40,7 @@ Each specification should define measurable `OBJ-xx` acceptance objectives and s
 
 ## Getting started
 
-There is no installer or CLI to run yet. To review the project vision and planned implementation in detail, start with [Repo_creation.md](./Repo_creation.md).
+There is no installer or CLI to run yet. To review the project vision and planned implementation in detail, start with [Repo_creation.md](./creation-specs/Repo_creation.md).
 
 ## Roadmap
 
@@ -52,4 +52,4 @@ The design document outlines these implementation phases:
 4. The interactive `sdd` CLI.
 5. CI and dogfooding the CLI against this repository.
 
-The architecture and detailed completion criteria are in [Repo_creation.md](./Repo_creation.md).
+The architecture and detailed completion criteria are in [Repo_creation.md](./creation-specs/Repo_creation.md).

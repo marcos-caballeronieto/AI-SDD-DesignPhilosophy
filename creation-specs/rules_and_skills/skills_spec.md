@@ -2,7 +2,7 @@
 
 ## Status and source
 
-This document defines how to author the seven first-party core skills and how to plan a later phase for finding and evaluating external skills. It is a creation specification, not the skills themselves.
+This document defines requirements for the seven first-party core skills and a later phase for finding and evaluating external skills. The authored skills are indexed in [skills/README.md](../../skills/README.md).
 
 The source architecture is in [Repo_creation.md](../Repo_creation.md). The current unvetted external-skill name list is [skill-list.md](../skill-list.md). Scoped-rule requirements are in [rules_spec.md](./rules_spec.md).
 
@@ -21,6 +21,7 @@ Create a small, portable collection of progressive-disclosure `SKILL.md` resourc
   6. `security-baseline`
   7. `build-custom-mcp`
 - Canonical skill content uses the portable `SKILL.md` format. Agent-specific adapters are optional and created only when requested.
+- First-party sources in this repository live under `skills/<skill-id>/SKILL.md`; when copied into a target project, they belong under `.agents/skills/<skill-id>/SKILL.md`.
 - Skills contain task-specific procedures and expertise; they do not replace universal rules or deterministic enforcement.
 - First-party core handling remains governed by the existing `universal-core` design; this change does not alter its default behavior.
 - Optional third-party skills are listed in a curated, selectable catalog. Catalog inclusion does not install or enable a skill.
@@ -177,13 +178,13 @@ The phase must produce a reviewed candidate comparison and explicit accept/rejec
 
 ## Acceptance criteria for this spec
 
-- [ ] The seven first-party skills and their distinct purposes, triggers, capabilities, and outputs are specified.
-- [ ] Both MVP + feature-inventory and per-feature workflows are covered by the SDD skills.
-- [ ] Skill format, progressive disclosure, portability, safety, and evidence expectations are defined.
+- [x] The seven first-party skills and their distinct purposes, triggers, capabilities, and outputs are specified and authored.
+- [x] Both MVP + feature-inventory and per-feature workflows are covered by the SDD skills.
+- [x] Skill format, progressive disclosure, portability, safety, and evidence expectations are defined and applied.
 - [ ] Third-party skills are cataloged for explicit selection; neither individual third-party skills nor bundles are installed by default.
 - [ ] Optional bundles contain third-party skills only; first-party `universal-core` behavior remains separate and unchanged.
 - [ ] Bundle names such as `basic` and `frontend` are provisional, with composition deferred until research.
-- [ ] External research is a later phase, includes the agreed categories and rubric, and treats `skill-list.md` entries as unvetted candidates.
+- [x] External research is a later phase, includes the agreed categories and rubric, and treats `skill-list.md` entries as unvetted candidates.
 - [ ] External sourcing requires verification and immutable pins; this spec does not fetch or install candidates.
 - [ ] Open decisions, including the numeric external-skill admission cutoff, are called out rather than invented.
 
