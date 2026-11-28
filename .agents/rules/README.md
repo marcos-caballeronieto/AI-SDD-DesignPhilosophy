@@ -8,6 +8,7 @@ These rules provide focused guidance beyond the repository-wide [AGENTS.md](../.
 | [Testing](testing.md) | Changing behavior, fixing a bug, refactoring with regression risk, or modifying tests or verification configuration. |
 | [Git hygiene](git-hygiene.md) | Inspecting or changing the worktree, staging, branches, commits, remotes, or repository history. |
 | [Security](security.md) | Authentication, authorization, input handling, secrets, sensitive data, trust boundaries, external integrations, or security-relevant dependencies/configuration. |
+| [Rule creator](rule-creator.md) | Creating, editing, reviewing, or reorganizing scoped rules, or updating this activation index. |
 
 ## Applying rules
 

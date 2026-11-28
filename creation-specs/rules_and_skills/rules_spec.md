@@ -13,7 +13,7 @@ Define concise, stack-neutral instructions for recurring work that should be loa
 ## Scope and constraints
 
 - Canonical rule files live under `.agents/rules/` as portable Markdown.
-- The four v1 domain rules are `sdd-gates.md`, `testing.md`, `git-hygiene.md`, and `security.md`. A separate `rule-creator.md` meta-rule is planned to guide authorship of scoped rules; it is not a fifth domain rule.
+- The four v1 domain rules are `sdd-gates.md`, `testing.md`, `git-hygiene.md`, and `security.md`. A separate `rule-creator.md` meta-rule guides authorship of scoped rules; it is not a fifth domain rule.
 - Activate a rule only when its topic is relevant. Use metadata supported by the target agent where available, without making agent-specific syntax a requirement of the canonical rule body.
 - Create thin agent-specific adapters only when requested.
 - Keep v1 universal-core and stack-neutral. Defer language/framework-specific conventions to future stack packs.
@@ -74,7 +74,7 @@ Define concise, stack-neutral instructions for recurring work that should be loa
 - Surface security concerns and unresolved assumptions. Do not claim security guarantees based solely on agent review.
 - Reserve comprehensive threat modeling and rollback analysis for Heavy-tier artifacts or a separately invoked security skill.
 
-### Rule creator — planned `.agents/rules/rule-creator.md`
+### Rule creator — `.agents/rules/rule-creator.md`
 
 **Purpose:** Guide an agent or human through creating or revising a focused, portable scoped rule. This is authoring guidance, not a generator, installer, or skill.
 
@@ -112,7 +112,6 @@ Use portable Markdown for the canonical content. Any supported metadata should m
 - Detailed SDD document templates or comprehensive security threat modeling.
 - Deterministic enforcement implemented only as prose.
 - Agent-specific adapters unless requested.
-- Implementing the planned `.agents/rules/rule-creator.md`; this document only specifies its scope and requirements.
 
 ## Acceptance criteria
 
@@ -126,8 +125,8 @@ Use portable Markdown for the canonical content. Any supported metadata should m
 - [x] Rules do not duplicate Always-on content or detailed template/skill procedures.
 - [x] Verification, enforcement, and unavailable resources are represented accurately; no prose-only rule is described as deterministic enforcement.
 - [x] No skills are designed or drafted as part of this rules spec.
-- [x] The rule-creator plan specifies its future path, purpose, trigger, authoring workflow, boundaries, and index-maintenance requirements.
+- [x] The rule creator exists at `.agents/rules/rule-creator.md`, has a narrow activation trigger, guides rule authorship, and is listed in the activation index.
 
 ## Open decisions
 
-The four domain rules and their activation index are implemented and meet the checked criteria. The planned rule-creator meta-rule is specified above but has not been authored; it should be added at `.agents/rules/rule-creator.md` and listed in the activation index when that implementation is requested. Exact trigger metadata and links to templates, skills, and checks can be finalized as those resources become available.
+The four domain rules, rule-creator meta-rule, and activation index are implemented and meet the checked criteria. Exact trigger metadata and links to templates, skills, and checks can be extended as those resources become available.
