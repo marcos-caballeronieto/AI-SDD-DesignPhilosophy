@@ -54,7 +54,12 @@ Define concise, stack-neutral instructions for recurring work that should be loa
 
 - Inspect the worktree before and after changes where useful; preserve and distinguish pre-existing user changes.
 - Keep staging and other local changes limited to the requested work. Do not discard, overwrite, or rewrite unrelated user work.
-- Do not create commits, push, change branches, or rewrite history unless the user explicitly requests that action.
+- Do not create commits, push, create or change branches, merge, or rewrite history unless the user explicitly requests that action.
+- Follow an established commit-message convention. Where none exists, recommend Conventional Commits (`<type>(<optional-scope>): <imperative summary>`) with concise, specific subjects.
+- When a requested commit has no user-provided message, choose a message consistent with the repository convention and report it.
+- Recommend short-lived, task-focused branches for substantial, parallel, or reviewable work; do not treat recommendations as permission to create or switch branches.
+- Recommend descriptive lowercase kebab-case branch names (`<type>/<optional-issue-id>-<short-summary>`), based on the repository's designated default/integration branch and team workflow.
+- Before an authorized branch change, check for uncommitted work and preserve it.
 - Report relevant repository state and any Git operation not performed.
 
 ### `security.md`
@@ -96,7 +101,7 @@ Use portable Markdown for the canonical content. Any supported metadata should m
 - [ ] Canonical rule bodies are portable Markdown, stack-neutral, and do not require agent-specific syntax.
 - [ ] SDD gate guidance aligns with the tier and approval policies in `AGENTS.md`; objective guidance specifies measurable acceptance and evidence.
 - [ ] Testing guidance requires relevant tests for behavior changes where practical, follows project commands, and does not require tests for docs-only edits.
-- [ ] Git guidance preserves pre-existing changes and disallows unrequested commits, pushes, branch changes, and history rewrites.
+- [ ] Git guidance preserves pre-existing changes; documents commit-message conventions and branch recommendations; and disallows unrequested commits, pushes, branch changes, merges, and history rewrites.
 - [ ] Security guidance is a relevant-change baseline; deeper threat modeling stays in Heavy-tier artifacts or a separate skill.
 - [ ] Rules do not duplicate Always-on content or detailed template/skill procedures.
 - [ ] Verification, enforcement, and unavailable resources are represented accurately; no prose-only rule is described as deterministic enforcement.
