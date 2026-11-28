@@ -44,9 +44,9 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   └── build-custom-mcp/SKILL.md
 ├── registry/                       # Machine-readable curated catalogs + Zod/JSON schemas
 │   ├── schemas/                    # Schemas for skills, mcps, packs, and sdd.manifest.json
-│   ├── skills.registry.json        # Core skills + vetted external skills (pinned ref + rubric score)
+│   ├── skills.registry.json        # Core skills + catalog of vetted, opt-in third-party skills
 │   ├── mcps.registry.json          # Categorized MCPs (trust tier, risk level, env vars, CLI alt)
-│   └── packs.registry.json         # v1: universal-core (extensible for stack packs in v2)
+│   └── packs.registry.json         # universal-core + opt-in third-party skill bundles; stack packs later
 ├── cli/                            # TypeScript/Node.js CLI (`sdd`)
 │   ├── package.json
 │   ├── tsconfig.json
@@ -97,7 +97,8 @@ sdd/
 ### B. Skills Management & Evaluation Rubric
 
 - **In-repo core skills (7 in v1):** Own the SDD lifecycle (both **Option 1: MVP + `FEATURES.md` inventory** and **Option 2: per-feature folder** workflows in `sdd-interview-and-spec` and `sdd-plan-and-tasks`), objective verification, debugging, review, security baseline, and custom MCP creation.
-- **Curated external skills (`registry/skills.registry.json`):** Downloaded on demand from pinned commits/tags (never floating `main`), annotated with estimated token footprint, trigger scope, source trust, and rubric score.
+- **Curated third-party skill catalog (`registry/skills.registry.json`):** Catalog entries are selectable, but none are installed by default. Install an individual skill only after explicit user selection, from a pinned commit/tag (never floating `main`). Entries include estimated token footprint, trigger scope, source trust, and rubric score.
+- **Optional third-party skill bundles (`registry/packs.registry.json`):** Offer curated combinations such as `basic` or `frontend` as provisional examples. Bundles contain only third-party catalog entries; the first-party `universal-core` remains separate and its default behavior is unchanged. Do not install a bundle unless the user explicitly selects it; determine names and contents after external-skill research.
 - **Admission Rubric (1–5 per criterion):**
   1. Signal-to-token efficiency (concise, progressive-disclosure friendly).
   2. Trigger clarity (narrow, accurate description; no false activations).
@@ -118,13 +119,13 @@ sdd/
 
 ### D. CLI Command Surface (`sdd`) & Manifest Sync
 
-- `sdd init` — Interactive setup (`--mode mvp|feature`, `--tier`, `--dry-run`, `--agent`, `--yes`). Defaults to initializing `sdd/mvp/` + `sdd/FEATURES.md`. Safely works on both empty and existing repos (never blindly overwrites existing files). Writes `sdd.manifest.json`.
+- `sdd init` — Interactive setup (`--mode mvp|feature`, `--tier`, `--dry-run`, `--agent`, `--yes`). Defaults to initializing `sdd/mvp/` + `sdd/FEATURES.md`. Never installs third-party skills or bundles unless explicitly selected. Safely works on both empty and existing repos (never blindly overwrites existing files). Writes `sdd.manifest.json`.
 - `sdd feature new <slug> [--tier small|standard|heavy]` — Scaffolds a dedicated per-feature folder at `sdd/features/<slug>/` using the chosen tier templates and registers/links it in `sdd/FEATURES.md`.
 - `sdd add <skill|rule|mcp> [id]` — Adds individual modules post-init and updates `sdd.manifest.json`.
 - `sdd sync` — Upgrades managed core skills/rules and `<!-- sdd:managed:start/end -->` blocks in `AGENTS.md` without clobbering project-local customizations (supports `--dry-run`).
 - `sdd check` — Validates `AGENTS.md` line budget (<150 lines), `sdd/FEATURES.md`, `sdd/mvp/`, and all `sdd/features/*/` folders for SDD doc & `OBJ-xx` completeness, absence of plaintext secrets in MCP configs, and runs project-declared verification commands.
 - `sdd mcp new <name> --lang ts|py` — Scaffolds a custom MCP server.
-- `sdd list [skills|mcps|rules]` — Displays curated entries with rubric scores, trust tiers, and token estimates.
+- `sdd list [skills|mcps|rules]` — Displays curated entries with rubric scores, trust tiers, and token estimates; skill listings include optional third-party catalog entries and bundles without installing them.
 
 ### E. Two-Level Verification & Objectives System
 
