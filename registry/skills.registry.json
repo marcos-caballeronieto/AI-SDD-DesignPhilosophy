@@ -5,12 +5,15 @@
     "minimumTotalScore": 20,
     "minimumSafetyScore": 4,
     "explicitSelectionRequired": true,
-    "installByDefault": false
+    "installByDefault": false,
+    "repositoryHelperException": "A user-approved repository-local discovery helper may be retained below the score threshold; it is not selectable for target projects."
   },
   "skills": [
     {
       "id": "anthropic.frontend-design",
       "name": "frontend-design",
+      "role": "catalog",
+      "targetProjectSelectable": true,
       "publisher": "Anthropic",
       "sourceTrust": "official-publisher",
       "source": {
@@ -40,6 +43,8 @@
     {
       "id": "vercel.react-best-practices",
       "name": "react-best-practices",
+      "role": "catalog",
+      "targetProjectSelectable": true,
       "publisher": "Vercel Engineering",
       "sourceTrust": "official-publisher",
       "source": {
@@ -69,6 +74,8 @@
     {
       "id": "trailofbits.agentic-actions-auditor",
       "name": "agentic-actions-auditor",
+      "role": "catalog",
+      "targetProjectSelectable": true,
       "publisher": "Trail of Bits",
       "sourceTrust": "established-specialist-publisher",
       "source": {
@@ -94,6 +101,44 @@
       "notes": [
         "Install only for projects that use AI agents in GitHub Actions.",
         "Review and preserve CC BY-SA 4.0 attribution and share-alike terms when copying or adapting the skill and its supporting resources."
+      ]
+    },
+    {
+      "id": "vercel.find-skills",
+      "name": "find-skills",
+      "role": "repository-helper",
+      "targetProjectSelectable": false,
+      "localPath": ".agents/skills/find-skills",
+      "publisher": "Vercel",
+      "sourceTrust": "official-publisher",
+      "source": {
+        "repository": "https://github.com/vercel-labs/skills",
+        "commit": "e7fd0e9e52f029fe87729d8185cb8caf7049f678",
+        "directory": "skills/find-skills"
+      },
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "trigger": "Discovering and assessing third-party agent skills for a requested capability.",
+      "compatibility": [
+        "Repository-local discovery only; not selectable for installation into target projects."
+      ],
+      "estimatedSkillTokens": 600,
+      "rubric": {
+        "signalToTokenEfficiency": 4,
+        "triggerClarity": 4,
+        "measurableLift": 3,
+        "maintenanceAndPortability": 5,
+        "safety": 3,
+        "total": 19
+      },
+      "admissionException": {
+        "reason": "Explicitly approved for its discovery value despite scoring below the standard admission threshold.",
+        "scope": "Installed only in this repository as a guarded discovery helper. It cannot install, copy, adapt, or approve candidates and is not selectable for target projects.",
+        "approvedAt": "2026-11-28"
+      },
+      "notes": [
+        "Scores preserve the review of the pinned upstream skill; this exception does not change the standard admission bar.",
+        "The repository-local adaptation removes upstream installation steps and treats popularity metrics as discovery signals only."
       ]
     }
   ]

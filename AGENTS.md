@@ -21,3 +21,4 @@ These instructions apply throughout this repository. Follow the user's request, 
 - Follow more specific project instructions and use scoped rules, skills, scripts, or hooks when available and relevant. Do not duplicate their detailed procedures here.
 - Use the [scoped rule index](.agents/rules/README.md) to identify and apply rules relevant to the task. Do not assume other skills or checks are installed unless they are present in the repository.
 - Use the [core skills index](skills/README.md) to find relevant first-party skills; load an individual skill only when its trigger matches.
+- Use the repository-local [find-skills helper](.agents/skills/find-skills/SKILL.md) only to discover and assess candidates; it does not install or approve them.

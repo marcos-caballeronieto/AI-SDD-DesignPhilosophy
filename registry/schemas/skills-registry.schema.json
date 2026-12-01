@@ -24,7 +24,8 @@
         "minimumTotalScore",
         "minimumSafetyScore",
         "explicitSelectionRequired",
-        "installByDefault"
+        "installByDefault",
+        "repositoryHelperException"
       ],
       "properties": {
         "minimumTotalScore": {
@@ -42,6 +43,10 @@
         },
         "installByDefault": {
           "const": false
+        },
+        "repositoryHelperException": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -60,6 +65,8 @@
       "required": [
         "id",
         "name",
+        "role",
+        "targetProjectSelectable",
         "publisher",
         "sourceTrust",
         "source",
@@ -76,6 +83,19 @@
           "pattern": "^[a-z0-9]+([.-][a-z0-9]+)+$"
         },
         "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "enum": [
+            "catalog",
+            "repository-helper"
+          ]
+        },
+        "targetProjectSelectable": {
+          "type": "boolean"
+        },
+        "localPath": {
           "type": "string",
           "minLength": 1
         },
@@ -123,6 +143,29 @@
         "licenseEvidence": {
           "type": "string",
           "minLength": 1
+        },
+        "admissionException": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "reason",
+            "scope",
+            "approvedAt"
+          ],
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approvedAt": {
+              "type": "string",
+              "format": "date"
+            }
+          }
         },
         "trigger": {
           "type": "string",
@@ -180,7 +223,51 @@
             "type": "string"
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "catalog"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "properties": {
+              "targetProjectSelectable": {
+                "const": true
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "role": {
+                "const": "repository-helper"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          },
+          "then": {
+            "required": [
+              "localPath",
+              "admissionException"
+            ],
+            "properties": {
+              "targetProjectSelectable": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
     },
     "score": {
       "type": "integer",

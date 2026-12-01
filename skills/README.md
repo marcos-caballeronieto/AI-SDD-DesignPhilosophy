@@ -18,4 +18,4 @@ These files are the curated source in this repository. When copied into a target
 
 ## Third-party skills
 
-The [optional third-party catalog](../registry/README.md) lists the reviewed individual skills, the `frontend-web` bundle, and the guarded “Other” discovery path. Machine-readable entries and their schemas are in [registry/](../registry/). These opt-in entries are separate from the first-party core; none is installed or enabled by default. See the [research notes](../creation-specs/skill-list.md) for candidate comparisons and deferred leads.
+The [optional third-party catalog](../registry/README.md) lists the reviewed individual skills, the `frontend-web` bundle, and the guarded “Other” discovery path. The repository-local, adapted [find-skills helper](../.agents/skills/find-skills/SKILL.md) is installed as a documented exception; it is not part of the first-party core or selectable for target projects. Other third-party choices remain opt-in. Machine-readable entries and their schemas are in [registry/](../registry/). See the [research notes](../creation-specs/skill-list.md) for candidate comparisons and deferred leads.

@@ -1,6 +1,6 @@
 # Optional Third-Party Skills
 
-These are opt-in choices, separate from the seven first-party core skills. The machine-readable entries are in [skills.registry.json](./skills.registry.json) and [packs.registry.json](./packs.registry.json). Token estimates are rough byte-size/4 estimates for `SKILL.md` only; referenced resources may add context. Neither individual skills nor bundles install by default.
+These are opt-in choices, separate from the seven first-party core skills. The machine-readable entries are in [skills.registry.json](./skills.registry.json) and [packs.registry.json](./packs.registry.json). Token estimates are rough byte-size/4 estimates for `SKILL.md` only; referenced resources may add context. `installByDefault: false` applies to target-project selections. The repository has one documented exception: an adapted Vercel `find-skills` helper is already installed locally at [`.agents/skills/find-skills/SKILL.md`](../.agents/skills/find-skills/SKILL.md).
 
 ## Choose an option
 
@@ -8,11 +8,11 @@ These are opt-in choices, separate from the seven first-party core skills. The m
 2. **React/Next.js performance** — select `vercel.react-best-practices` only for a React or Next.js project.
 3. **AI-enabled CI security** — select `trailofbits.agentic-actions-auditor` only when auditing GitHub Actions workflows that run AI coding agents. Its CC BY-SA 4.0 terms must be preserved when copying or adapting it.
 4. **Frontend web bundle** — select `frontend-web` for a React/Next.js project to include the UI/UX and React/Next.js entries together.
-5. **Other** — describe the capability or project-specific need. The agent can use a skill finder to discover candidates and then tailor a proposal to the request.
+5. **Other** — describe the capability or project-specific need. The agent uses the installed [find-skills helper](../.agents/skills/find-skills/SKILL.md) to discover and assess candidates, then tailors a proposal to the request.
 
 ## “Other” discovery and adaptation
 
-Use the pinned [Vercel `find-skills` source](https://github.com/vercel-labs/skills/tree/e7fd0e9e52f029fe87729d8185cb8caf7049f678/skills/find-skills) as a discovery aid only. It scored 19/25 with Safety 3/5, below this catalog's admission bar, so it is not an installable registry entry.
+The installed helper is an adapted copy of the pinned [Vercel `find-skills` source](https://github.com/vercel-labs/skills/tree/e7fd0e9e52f029fe87729d8185cb8caf7049f678/skills/find-skills). Its upstream version scored 19/25 with Safety 3/5, below the standard admission bar. It is included by explicit exception for this repository only; the local adaptation removes installation steps and is not selectable for target projects.
 
 The agent must:
 

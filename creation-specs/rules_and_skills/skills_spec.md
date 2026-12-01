@@ -25,9 +25,9 @@ Create a small, portable collection of progressive-disclosure `SKILL.md` resourc
 - Skills contain task-specific procedures and expertise; they do not replace universal rules or deterministic enforcement.
 - First-party core handling remains governed by the existing `universal-core` design; this change does not alter its default behavior.
 - Optional third-party skills and bundles are listed in `registry/skills.registry.json` and `registry/packs.registry.json`, with their contracts in `registry/schemas/`. Catalog inclusion does not install or enable a skill.
-- No third-party skill or third-party bundle is installed by default. Installation requires explicit user selection of individual catalog entries or an opt-in bundle.
+- No third-party skill or third-party bundle is installed into a target project by default. Installation requires explicit user selection of individual catalog entries or an opt-in bundle. The only repository-local exception is the guarded finder described below.
 - Optional bundles contain third-party catalog entries only; first-party core skills remain separate. The current `frontend-web` bundle is limited to React/Next.js projects.
-- The menu's final “Other” option uses a skill finder for discovery only. Candidates must be source-reviewed, pinned, meet the same admission bar, and be explicitly approved before they are added, adapted, or installed. The finder itself is below the admission bar and is not an installable catalog entry.
+- The menu's final “Other” option uses a skill finder for discovery only. Candidates must be source-reviewed, pinned, meet the same admission bar, and be explicitly approved before they are added, adapted, or installed. The Vercel finder is included in this repository under a documented, user-approved exception; it is not selectable for target projects.
 - Do not fetch, install, or execute external skill content while documenting catalog policies. Any future selection must follow the review and approval process below.
 
 ## Shared authoring requirements
@@ -175,7 +175,7 @@ Score each candidate from 1 to 5 on:
 
 Record source trust, trigger scope, estimated token footprint, pinned commit/tag, rubric scores, and the decision rationale. The adopted admission bar is at least 20/25 overall and at least 4/5 for safety, with no unresolved critical safety or licensing concern. Add or install a third-party skill only after explicit selection and only from a pinned, reviewed source; never depend on floating `main`.
 
-The initial comparison and accept/reject/defer decisions are recorded in `skill-list.md`; re-verify sources and pins before catalog updates. Accepted entries may be offered individually or in opt-in bundles, but acceptance into the catalog does not mean installation. The Vercel `find-skills` source may support the “Other” discovery flow only; it is below the admission bar and its install/update instructions are not to be run as part of discovery.
+The initial comparison and accept/reject/defer decisions are recorded in `skill-list.md`; re-verify sources and pins before catalog updates. Accepted entries may be offered individually or in opt-in bundles, but acceptance into the catalog does not mean installation. The Vercel `find-skills` source is adapted and installed at `.agents/skills/find-skills/` for the “Other” discovery flow only. Its upstream score is below the admission bar; the local copy is an explicit exception, strips installation actions, and is not selectable for target projects.
 
 ## Acceptance criteria for this spec
 
@@ -186,6 +186,7 @@ The initial comparison and accept/reject/defer decisions are recorded in `skill-
 - [x] Optional bundles contain third-party skills only; first-party `universal-core` behavior remains separate and unchanged.
 - [x] The `frontend-web` bundle has a defined composition and React/Next.js compatibility constraint; AI-enabled CI security remains a separate individual choice.
 - [x] The “Other” discovery flow requires source review, the adopted admission threshold, and explicit approval before adding, adapting, or installing a candidate.
+- [x] The below-threshold Vercel finder is included only as a documented, repository-local helper exception and cannot install or approve candidates.
 - [x] External research covers the agreed categories and rubric, and distinguishes unvetted leads from source-reviewed candidates and dispositions in `skill-list.md`.
 - [x] External research uses primary-source verification and immutable commit references for catalog entries; no external skills were installed.
 - [x] The numeric external-skill admission cutoff is approved and recorded; the machine-readable registry and schemas are defined.
