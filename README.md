@@ -24,6 +24,13 @@ The project is organized around four layers:
 
 The planned `sdd` CLI will help projects initialize and maintain this setup. Its proposed commands include `init`, `add`, `sync`, `check`, `list`, and `mcp new`. These commands and components are goals, not available functionality yet.
 
+## Documentation
+
+- [SDD design philosophy](./docs/philosophy.md) — principles, workflow, and four-layer architecture.
+- [CLI vs. Skill vs. MCP](./docs/cli-vs-skill-vs-mcp.md) — decision matrix for choosing the least costly suitable tool.
+- [Third-party skill evaluation rubric](./docs/evaluation-rubric.md) — review criteria, admission bar, and selection process.
+- [Agent adapters](./docs/agent-adapters.md) — portable canonical guidance and optional agent-specific compatibility.
+
 ## Intended SDD workflow
 
 The default workflow is:

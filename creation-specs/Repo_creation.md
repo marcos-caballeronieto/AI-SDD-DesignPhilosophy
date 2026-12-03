@@ -163,11 +163,7 @@ Status checked on 2026-12-03:
 ### Phase 1 — Foundation & Schemas
 
 - **README:** Updated with the project overview, design principles, planned architecture, and roadmap.
-- **Dedicated docs are absent, but some content is documented elsewhere:**
-  - The SDD philosophy and four-layer architecture are described in this document and `README.md`; `docs/philosophy.md` has not been created.
-  - The layers are explained, but there is no explicit CLI-vs-Skill-vs-MCP decision matrix or `docs/cli-vs-skill-vs-mcp.md`.
-  - The evaluation rubric is documented in `creation-specs/rules_and_skills/skills_spec.md` and reflected in the registry; `docs/evaluation-rubric.md` has not been created.
-  - Agent-adapter guidance appears in `creation-specs/always-on/always-on_spces.md`; `docs/agent-adapters.md` has not been created.
+- **Dedicated docs:** The four Phase 1 documents now exist under `docs/`: `philosophy.md`, `cli-vs-skill-vs-mcp.md`, `evaluation-rubric.md`, and `agent-adapters.md`. The root `README.md` links to each document.
 - **Schemas:** JSON Schemas exist for the skills and packs registries. The MCP registry schema and `sdd.manifest.json` schema are absent. Manifest tracking is part of the Phase 4 CLI, but the schema is specified as a foundation deliverable; these schemas have not been deferred to a later phase.
 - **Validation:** JSON/Zod validation against sample manifests and registries has not been demonstrated. CI validation is planned for Phase 5, but that does not complete the Phase 1 schema acceptance criterion.
 
