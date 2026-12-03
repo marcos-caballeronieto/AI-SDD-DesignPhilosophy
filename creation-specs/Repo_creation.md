@@ -155,3 +155,25 @@ sdd/
 - **Windows compatibility:** Prefer managed file copies tracked via `sdd.manifest.json` over symlinks (symlinks often fail without Developer Mode/admin rights on Windows).
 - **Supply-chain safety for external skills:** Require pinned commit SHAs or immutable tags in `skills.registry.json` and print the source URL/ref before downloading.
 - **No context bloat by construction:** Enforce the <150-line limit on `AGENTS.md` programmatically in both repo CI and `sdd check`.
+
+## Phase 1 and 2 completion
+
+Status checked on 2026-12-03:
+
+### Phase 1 — Foundation & Schemas
+
+- **README:** Updated with the project overview, design principles, planned architecture, and roadmap.
+- **Dedicated docs are absent, but some content is documented elsewhere:**
+  - The SDD philosophy and four-layer architecture are described in this document and `README.md`; `docs/philosophy.md` has not been created.
+  - The layers are explained, but there is no explicit CLI-vs-Skill-vs-MCP decision matrix or `docs/cli-vs-skill-vs-mcp.md`.
+  - The evaluation rubric is documented in `creation-specs/rules_and_skills/skills_spec.md` and reflected in the registry; `docs/evaluation-rubric.md` has not been created.
+  - Agent-adapter guidance appears in `creation-specs/always-on/always-on_spces.md`; `docs/agent-adapters.md` has not been created.
+- **Schemas:** JSON Schemas exist for the skills and packs registries. The MCP registry schema and `sdd.manifest.json` schema are absent. Manifest tracking is part of the Phase 4 CLI, but the schema is specified as a foundation deliverable; these schemas have not been deferred to a later phase.
+- **Validation:** JSON/Zod validation against sample manifests and registries has not been demonstrated. CI validation is planned for Phase 5, but that does not complete the Phase 1 schema acceptance criterion.
+
+### Phase 2 — SDD Templates, Rules & Core Skills
+
+- **Core skills:** All seven first-party skills exist. Their frontmatter delimiters are present, and each file is under 150 lines; automated frontmatter/schema and line-budget checks have not been demonstrated.
+- **Scoped rules:** The canonical rules and rule-authoring meta-rule exist under `.agents/rules/`, but the `templates/rules/` deliverable is absent.
+- **Templates:** `templates/sdd/`, `templates/rules/`, and `templates/hooks/` are absent. Specs and skills describe some intended outputs, but are not substitutes for the reusable SDD tier and feature-catalog templates, core `AGENTS.md` template, scoped-rule templates, or hook templates. These remain Phase 2 deliverables; they are not assigned to a later phase.
+- **Later validation:** CI checks are planned for Phase 5. Their later automation does not change Phase 2's requirement that the templates and skills meet the schema, frontmatter, and line-budget criteria.
