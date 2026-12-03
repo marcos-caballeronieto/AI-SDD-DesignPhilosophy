@@ -6,6 +6,7 @@
       "id": "example.docs-search",
       "name": "Example Documentation Search",
       "description": "Illustrative read-only documentation lookup server for the registry schema.",
+      "source": "https://example.com/docs-search-mcp",
       "category": "docs-context",
       "trustTier": "community",
       "accessLevel": "read-only",

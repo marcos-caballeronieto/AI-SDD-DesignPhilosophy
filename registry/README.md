@@ -2,7 +2,7 @@
 
 These are opt-in choices, separate from the seven first-party core skills. The machine-readable entries are in [skills.registry.json](./skills.registry.json) and [packs.registry.json](./packs.registry.json). Token estimates are rough byte-size/4 estimates for `SKILL.md` only; referenced resources may add context. `installByDefault: false` applies to target-project selections. The repository has one documented exception: an adapted Vercel `find-skills` helper is already installed locally at [`.agents/skills/find-skills/SKILL.md`](../.agents/skills/find-skills/SKILL.md).
 
-The [schemas](./schemas/) define the skills and packs registries, the future MCP registry, and the target-project SDD manifest. Representative MCP-registry and manifest fixtures are in [examples/](./examples/); the production MCP catalog and CLI-generated manifests remain future deliverables.
+The [schemas](./schemas/) define the skills, packs, and MCP registries and the target-project SDD manifest. Representative MCP-registry and manifest fixtures are in [examples/](./examples/); the production MCP catalog is in [mcps.registry.json](./mcps.registry.json). CLI-generated manifests and the custom MCP builder remain future deliverables.
 
 ## Choose an option
 
@@ -11,6 +11,12 @@ The [schemas](./schemas/) define the skills and packs registries, the future MCP
 3. **AI-enabled CI security** — select `trailofbits.agentic-actions-auditor` only when auditing GitHub Actions workflows that run AI coding agents. Its CC BY-SA 4.0 terms must be preserved when copying or adapting it.
 4. **Frontend web bundle** — select `frontend-web` for a React/Next.js project to include the UI/UX and React/Next.js entries together.
 5. **Other** — describe the capability or project-specific need. The agent uses the installed [find-skills helper](../.agents/skills/find-skills/SKILL.md) to discover and assess candidates, then tailors a proposal to the request.
+
+## Opt-in MCP catalog
+
+The [MCP registry](./mcps.registry.json) currently lists one provider-operated option for each of the six specified categories. Catalog inclusion is not an installation or security certification; select an MCP only when its agent-facing capability is justified over a local CLI, skill, or documentation workflow. Each `source` links to the provider's canonical documentation or project, not to an immutable server version.
+
+`accessLevel` reflects the entry's broad capability: read-write servers may mutate external state even when a read-only mode or narrower permissions are available. Review provider permissions before use, scope access to the intended project or organization, use read-only modes when practical, and isolate browser testing. `envVars` contains variable names only; an empty list means the catalog entry does not require environment variables, though authentication may still be handled through OAuth or a stored login. Never put credential values in this catalog.
 
 ## “Other” discovery and adaptation
 

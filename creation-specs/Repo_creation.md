@@ -112,10 +112,12 @@ sdd/
 ### C. Curated MCP Catalog & Custom MCP Builder
 
 - **Catalog (`registry/mcps.registry.json`):** Categorized (Docs/Context, Git/Issues, Browser/E2E, Databases, Design, Observability). Every entry specifies:
+  - `source`: canonical HTTPS documentation or upstream project URL for provenance; it is not an immutable version pin.
   - `trustTier`: `official` | `partner` | `community`
-  - `accessLevel`: `read-only` | `read-write`
+  - `accessLevel`: `read-only` | `read-write`, reflecting broad capability even when a server offers a read-only mode
   - `cliAlternative`: notes when a local CLI is preferable
-  - `envVars`: placeholders only — CLI writes to `.env.example` and parameterized MCP config, never plaintext secrets.
+  - `envVars`: environment-variable names used by the documented setup (empty when none are needed) — CLI writes names to `.env.example` and parameterized MCP config, never plaintext secrets.
+- Presence in the catalog does not install or activate an MCP; target projects add one only through an explicit `sdd add mcp <id>` selection.
 - **Custom MCP Builder (`sdd mcp new <name> --lang ts|py`):**
   - Scaffolds a clean, runnable TypeScript (`@modelcontextprotocol/sdk` + Zod + Vitest) or Python (FastMCP + Pydantic + Pytest) MCP server with 1 example read-only tool, strict input/output schemas, error handling, unit test, and MCP Inspector command.
   - Paired with the `build-custom-mcp` skill so agents follow best practices (small focused toolsets, clear schemas, safe defaults).
@@ -150,7 +152,7 @@ sdd/
 ### G. Registry and Manifest Schema Contracts
 
 - Use JSON Schema Draft 2020-12 for repository registry and manifest contracts.
-- The MCP registry uses a versioned root with `schemaVersion`, `updatedAt`, and `mcps`. Each MCP entry records its ID, name, description, category (`docs-context`, `git-issues`, `browser-e2e`, `databases`, `design`, or `observability`), `trustTier`, `accessLevel`, `cliAlternative`, and `envVars`. Environment-variable entries are names only; catalog data must not contain secret values.
+- The MCP registry uses a versioned root with `schemaVersion`, `updatedAt`, and `mcps`. Each MCP entry records its ID, name, description, canonical HTTPS `source`, category (`docs-context`, `git-issues`, `browser-e2e`, `databases`, `design`, or `observability`), `trustTier`, `accessLevel`, `cliAlternative`, and `envVars`. Environment-variable entries are names only; catalog data must not contain secret values. A source URL establishes provenance, not a pinned version or security guarantee.
 - The `sdd.manifest.json` v1 contract records `schemaVersion`, initialization `mode` and `tier`, optional `agent`, selected component IDs grouped as `skills`, `rules`, and `mcps`, and `managedFiles`. Each managed-file record contains a source reference, a project-relative target path, and a kind (`agent-instructions`, `sdd-document`, `skill`, `rule`, `hook`, `mcp-config`, or `agent-adapter`).
 - Phase 1 defines and validates the JSON Schemas against representative samples, including the existing skills and packs registries and examples of an MCP registry and SDD manifest. CLI runtime validation is implemented with the Phase 4 CLI using the runtime/schema library selected for that implementation; Phase 5 automates repository-wide schema validation in CI.
 
@@ -159,7 +161,7 @@ sdd/
 | Phase | Deliverable | Done Criteria |
 | :--- | :--- | :--- |
 | Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; Draft 2020-12 JSON Schemas parse and validate representative manifest and registry samples |
-| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/core/AGENTS.md.tmpl`, `templates/rules/scoped/rule-template.md`, `templates/hooks/hooks.json.tmpl`, `templates/hooks/check-agents-line-budget.mjs`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
+| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/core/AGENTS.md.tmpl`, `templates/rules/scoped/rule-template.md`, `templates/hooks/hooks.json.tmpl`, `templates/hooks/check-agents-line-budget.mjs`, 7 core `skills/`, initial `registry/*.json` including `registry/mcps.registry.json` | Deliverables and initial registries are present; targeted checks pass, and comprehensive template/skill validation is completed by Phase 5 CI |
 | Phase 3: Custom MCP Starters | Runnable TS & Python templates in `templates/mcp-starters/` + `build-custom-mcp` skill | Both templates install, build/typecheck, and pass unit tests cleanly |
 | Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `feature new`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
 | Phase 5: CI & Dogfooding | `.github/workflows/ci.yml` + run `sdd check` against this repo itself | All CI jobs green locally and ready for GitHub Actions |
@@ -179,13 +181,13 @@ Status checked on 2026-12-03:
 
 - **README:** Updated with the project overview, design principles, planned architecture, and roadmap.
 - **Dedicated docs:** The four Phase 1 documents now exist under `docs/`: `philosophy.md`, `cli-vs-skill-vs-mcp.md`, `evaluation-rubric.md`, and `agent-adapters.md`. The root `README.md` links to each document.
-- **Schemas:** Draft 2020-12 JSON Schemas exist for the skills registry, packs registry, MCP registry, and `sdd.manifest.json`. The manifest v1 contract is defined above; CLI runtime validation remains part of Phase 4.
+- **Schemas:** Draft 2020-12 JSON Schemas exist for the skills registry, packs registry, MCP registry (including canonical HTTPS source URLs), and `sdd.manifest.json`. The manifest v1 contract is defined above; CLI runtime validation remains part of Phase 4.
 - **Validation:** All four schemas pass meta-schema checks. The skills and packs registries and representative MCP-registry and manifest examples validate against their schemas. Negative checks confirm that MCP env-var values and manifest parent-traversal targets are rejected. Automated CI enforcement remains a Phase 5 deliverable.
 
-### Phase 2 — SDD Templates, Rules & Core Skills
+### Phase 2 — SDD Templates, Rules & Core Skills (almost complete; comprehensive checks pending Phase 5)
 
 - **Core skills:** All seven first-party skills exist. Their frontmatter delimiters are present, and each file is under 150 lines; automated frontmatter/schema and line-budget checks have not been demonstrated.
 - **Scoped rules:** The canonical rules and rule-authoring meta-rule remain under `.agents/rules/`. `templates/rules/scoped/rule-template.md` provides only a blank fill-in structure; implemented rules are not copied into `templates/`.
 - **Templates:** Reusable SDD templates, `templates/rules/core/AGENTS.md.tmpl`, the blank scoped-rule template, and Antigravity hook templates are present. The hook config is disabled by default; its line-budget helper was tested at 149/150 lines and for missing/invalid workspace inputs. No implemented scoped rules are copied into `templates/`.
-- **Initial registries:** The skills and packs registries exist, but the production `registry/mcps.registry.json` remains absent; the MCP example fixture is not a production catalog.
-- **Validation:** Template JSON, placeholder syntax, local links, and the 32-line core `AGENTS.md` template were checked. Full Phase 2 template/skill schema, frontmatter, and line-budget validation has not been demonstrated. CI automation remains a Phase 5 deliverable.
+- **Initial registries:** The skills, packs, and production MCP registries exist. The MCP catalog has one source-linked provider-operated entry per specified category; its access levels, CLI alternatives, and environment-variable names are recorded without credential values.
+- **Validation:** Template JSON, placeholder syntax, local links, and the 32-line core `AGENTS.md` template were checked. The production MCP catalog and its example validate against the MCP schema. Full Phase 2 template/skill schema, frontmatter, and line-budget validation has not been demonstrated and remains pending Phase 5 CI; Phase 2 stays almost complete until those comprehensive checks are available.

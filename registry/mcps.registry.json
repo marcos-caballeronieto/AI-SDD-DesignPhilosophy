@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "mcps": [
+    {
+      "id": "upstash.context7",
+      "name": "Context7",
+      "description": "Provides documentation search and context. An API key is optional for higher rate limits; keep credentials in user-managed configuration.",
+      "source": "https://github.com/upstash/context7",
+      "category": "docs-context",
+      "trustTier": "official",
+      "accessLevel": "read-only",
+      "cliAlternative": "Use the Context7 CLI and skill where supported, or search the project's locally available documentation when that is sufficient.",
+      "envVars": [
+        "CONTEXT7_API_KEY"
+      ]
+    },
+    {
+      "id": "github.mcp-server",
+      "name": "GitHub MCP Server",
+      "description": "Provides repository, issue, and pull-request context and actions according to configured permissions. Use least-privilege scopes and read-only mode when changes are not needed.",
+      "source": "https://github.com/github/github-mcp-server",
+      "category": "git-issues",
+      "trustTier": "official",
+      "accessLevel": "read-write",
+      "cliAlternative": "Use the GitHub CLI (gh) for direct, scripted repository, issue, and pull-request operations.",
+      "envVars": [
+        "GITHUB_PERSONAL_ACCESS_TOKEN"
+      ]
+    },
+    {
+      "id": "microsoft.playwright-mcp",
+      "name": "Playwright MCP",
+      "description": "Controls a browser for inspection and end-to-end testing; browser actions can change external state, so use isolated test environments.",
+      "source": "https://github.com/microsoft/playwright-mcp",
+      "category": "browser-e2e",
+      "trustTier": "official",
+      "accessLevel": "read-write",
+      "cliAlternative": "Microsoft recommends Playwright CLI with skills for coding-agent workflows when persistent MCP browser state is unnecessary.",
+      "envVars": []
+    },
+    {
+      "id": "supabase.mcp-server",
+      "name": "Supabase MCP",
+      "description": "Connects an agent to a Supabase project and can perform write operations. Scope it to the intended project and enable read-only mode when writes are unnecessary.",
+      "source": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "category": "databases",
+      "trustTier": "official",
+      "accessLevel": "read-write",
+      "cliAlternative": "Use the Supabase CLI for direct project management, local development, and migration workflows.",
+      "envVars": []
+    },
+    {
+      "id": "figma.mcp-server",
+      "name": "Figma MCP",
+      "description": "Provides design context and can write to Figma canvases; review proposed changes and limit access to the intended files.",
+      "source": "https://developers.figma.com/docs/figma-mcp-server/",
+      "category": "design",
+      "trustTier": "official",
+      "accessLevel": "read-write",
+      "cliAlternative": "Use the Figma app or REST API for direct work; use MCP when agent-native design context or canvas editing is needed.",
+      "envVars": []
+    },
+    {
+      "id": "getsentry.mcp-server",
+      "name": "Sentry MCP",
+      "description": "Provides Sentry debugging context and project-management actions. Authentication can require write scopes, so restrict access to the intended organization and minimum scopes.",
+      "source": "https://github.com/getsentry/toolkit",
+      "category": "observability",
+      "trustTier": "official",
+      "accessLevel": "read-write",
+      "cliAlternative": "Use the Sentry CLI for direct project and issue operations; use MCP when an agent needs conversational debugging context.",
+      "envVars": []
+    }
+  ]
+}
