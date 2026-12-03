@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDD Project Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "mode",
+    "tier",
+    "components",
+    "managedFiles"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "mvp",
+        "feature"
+      ]
+    },
+    "tier": {
+      "enum": [
+        "small",
+        "standard",
+        "heavy"
+      ]
+    },
+    "agent": {
+      "type": "string",
+      "minLength": 1
+    },
+    "components": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skills",
+        "rules",
+        "mcps"
+      ],
+      "properties": {
+        "skills": {
+          "$ref": "#/$defs/componentIds"
+        },
+        "rules": {
+          "$ref": "#/$defs/componentIds"
+        },
+        "mcps": {
+          "$ref": "#/$defs/componentIds"
+        }
+      }
+    },
+    "managedFiles": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/managedFile"
+      }
+    }
+  },
+  "$defs": {
+    "componentIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "managedFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target",
+        "kind"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+        },
+        "kind": {
+          "enum": [
+            "agent-instructions",
+            "sdd-document",
+            "skill",
+            "rule",
+            "hook",
+            "mcp-config",
+            "agent-adapter"
+          ]
+        }
+      }
+    }
+  }
+}

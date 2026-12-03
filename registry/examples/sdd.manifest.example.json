@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "mode": "mvp",
+  "tier": "standard",
+  "agent": "antigravity",
+  "components": {
+    "skills": [
+      "sdd-interview-and-spec"
+    ],
+    "rules": [
+      "sdd-gates"
+    ],
+    "mcps": []
+  },
+  "managedFiles": [
+    {
+      "source": "templates/rules/core/AGENTS.md.tmpl",
+      "target": "AGENTS.md",
+      "kind": "agent-instructions"
+    },
+    {
+      "source": "skills/sdd-interview-and-spec/SKILL.md",
+      "target": ".agents/skills/sdd-interview-and-spec/SKILL.md",
+      "kind": "skill"
+    }
+  ]
+}

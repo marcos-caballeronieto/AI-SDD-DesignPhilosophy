@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-03",
+  "mcps": [
+    {
+      "id": "example.docs-search",
+      "name": "Example Documentation Search",
+      "description": "Illustrative read-only documentation lookup server for the registry schema.",
+      "category": "docs-context",
+      "trustTier": "community",
+      "accessLevel": "read-only",
+      "cliAlternative": "Search the locally installed documentation or use the service's documented CLI, when available.",
+      "envVars": [
+        "DOCS_API_TOKEN"
+      ]
+    }
+  ]
+}

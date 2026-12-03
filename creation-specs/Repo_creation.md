@@ -139,11 +139,18 @@ sdd/
   - Runs end-to-end CLI tests (fresh repo init, existing repo init conflict safety, `feature new`, add, sync preserving local edits, check, mcp new).
   - Smoke-tests both TypeScript and Python custom MCP starter templates.
 
+### F. Registry and Manifest Schema Contracts
+
+- Use JSON Schema Draft 2020-12 for repository registry and manifest contracts.
+- The MCP registry uses a versioned root with `schemaVersion`, `updatedAt`, and `mcps`. Each MCP entry records its ID, name, description, category (`docs-context`, `git-issues`, `browser-e2e`, `databases`, `design`, or `observability`), `trustTier`, `accessLevel`, `cliAlternative`, and `envVars`. Environment-variable entries are names only; catalog data must not contain secret values.
+- The `sdd.manifest.json` v1 contract records `schemaVersion`, initialization `mode` and `tier`, optional `agent`, selected component IDs grouped as `skills`, `rules`, and `mcps`, and `managedFiles`. Each managed-file record contains a source reference, a project-relative target path, and a kind (`agent-instructions`, `sdd-document`, `skill`, `rule`, `hook`, `mcp-config`, or `agent-adapter`).
+- Phase 1 defines and validates the JSON Schemas against representative samples, including the existing skills and packs registries and examples of an MCP registry and SDD manifest. CLI runtime validation is implemented with the Phase 4 CLI using the runtime/schema library selected for that implementation; Phase 5 automates repository-wide schema validation in CI.
+
 ## 4. Phased Implementation Roadmap
 
 | Phase | Deliverable | Done Criteria |
 | :--- | :--- | :--- |
-| Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; JSON/Zod schemas parse and validate sample manifests/registries |
+| Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; Draft 2020-12 JSON Schemas parse and validate representative manifest and registry samples |
 | Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/`, `templates/hooks/`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
 | Phase 3: Custom MCP Starters | Runnable TS & Python templates in `templates/mcp-starters/` + `build-custom-mcp` skill | Both templates install, build/typecheck, and pass unit tests cleanly |
 | Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `feature new`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
@@ -160,12 +167,12 @@ sdd/
 
 Status checked on 2026-12-03:
 
-### Phase 1 — Foundation & Schemas
+### Phase 1 — Foundation & Schemas (complete)
 
 - **README:** Updated with the project overview, design principles, planned architecture, and roadmap.
 - **Dedicated docs:** The four Phase 1 documents now exist under `docs/`: `philosophy.md`, `cli-vs-skill-vs-mcp.md`, `evaluation-rubric.md`, and `agent-adapters.md`. The root `README.md` links to each document.
-- **Schemas:** JSON Schemas exist for the skills and packs registries. The MCP registry schema and `sdd.manifest.json` schema are absent. Manifest tracking is part of the Phase 4 CLI, but the schema is specified as a foundation deliverable; these schemas have not been deferred to a later phase.
-- **Validation:** JSON/Zod validation against sample manifests and registries has not been demonstrated. CI validation is planned for Phase 5, but that does not complete the Phase 1 schema acceptance criterion.
+- **Schemas:** Draft 2020-12 JSON Schemas exist for the skills registry, packs registry, MCP registry, and `sdd.manifest.json`. The manifest v1 contract is defined above; CLI runtime validation remains part of Phase 4.
+- **Validation:** All four schemas pass meta-schema checks. The skills and packs registries and representative MCP-registry and manifest examples validate against their schemas. Negative checks confirm that MCP env-var values and manifest parent-traversal targets are rejected. Automated CI enforcement remains a Phase 5 deliverable.
 
 ### Phase 2 — SDD Templates, Rules & Core Skills
 

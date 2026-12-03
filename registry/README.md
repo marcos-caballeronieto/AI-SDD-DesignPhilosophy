@@ -2,6 +2,8 @@
 
 These are opt-in choices, separate from the seven first-party core skills. The machine-readable entries are in [skills.registry.json](./skills.registry.json) and [packs.registry.json](./packs.registry.json). Token estimates are rough byte-size/4 estimates for `SKILL.md` only; referenced resources may add context. `installByDefault: false` applies to target-project selections. The repository has one documented exception: an adapted Vercel `find-skills` helper is already installed locally at [`.agents/skills/find-skills/SKILL.md`](../.agents/skills/find-skills/SKILL.md).
 
+The [schemas](./schemas/) define the skills and packs registries, the future MCP registry, and the target-project SDD manifest. Representative MCP-registry and manifest fixtures are in [examples/](./examples/); the production MCP catalog and CLI-generated manifests remain future deliverables.
+
 ## Choose an option
 
 1. **UI/UX design** — select `anthropic.frontend-design` for a new interface or a visual redesign.

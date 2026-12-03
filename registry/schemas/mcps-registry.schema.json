@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MCP Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "updatedAt",
+    "mcps"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date"
+    },
+    "mcps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/mcp"
+      }
+    }
+  },
+  "$defs": {
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "description",
+        "category",
+        "trustTier",
+        "accessLevel",
+        "cliAlternative",
+        "envVars"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+([.-][a-z0-9]+)+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "enum": [
+            "docs-context",
+            "git-issues",
+            "browser-e2e",
+            "databases",
+            "design",
+            "observability"
+          ]
+        },
+        "trustTier": {
+          "enum": [
+            "official",
+            "partner",
+            "community"
+          ]
+        },
+        "accessLevel": {
+          "enum": [
+            "read-only",
+            "read-write"
+          ]
+        },
+        "cliAlternative": {
+          "type": "string",
+          "minLength": 1
+        },
+        "envVars": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z_][A-Z0-9_]*$"
+          }
+        }
+      }
+    }
+  }
+}
