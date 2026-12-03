@@ -2,7 +2,7 @@
 
 A starting point for AI-assisted, Spec-Driven Development (SDD). The project aims to provide a curated source of reusable agent instructions, skills, templates, deterministic checks, and Model Context Protocol (MCP) resources, so each project can adopt only the support it needs.
 
-> **Project status:** The first-party core skills are available in [skills/](./skills/), the repository-local `find-skills` helper is installed in [.agents/skills/](./.agents/skills/), and reviewed opt-in third-party choices plus the `frontend-web` bundle are listed in [registry/](./registry/). The CLI, project templates, MCP catalog, and CI described in the architecture are not yet implemented. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
+> **Project status:** The first-party core skills are available in [skills/](./skills/), the repository-local `find-skills` helper is installed in [.agents/skills/](./.agents/skills/), and reviewed opt-in third-party choices plus the `frontend-web` bundle are listed in [registry/](./registry/). Phase 2 SDD, rules, and hook templates are now available under [templates/](./templates/), but the full Phase 2 deliverables remain in progress. The CLI, production MCP catalog, and CI described in the architecture are not yet implemented. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
 
 ## Design principles
 

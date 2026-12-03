@@ -1,0 +1,17 @@
+{
+  "sdd-agents-line-budget": {
+    "enabled": false,
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/check-agents-line-budget.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

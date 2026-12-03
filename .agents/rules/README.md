@@ -2,6 +2,8 @@
 
 These rules provide focused guidance beyond the repository-wide [AGENTS.md](../../AGENTS.md). At the start of a task, check the triggers below and read each matching rule. If the task changes scope, reassess which rules apply. Multiple rules may apply to one task; do not load or follow unrelated rules.
 
+For a blank authoring structure, use the [scoped rule template](../../templates/rules/scoped/rule-template.md). Keep authored rules in this directory; the template is not a second copy of any implemented rule.
+
 | Rule | Activate when the task involves |
 | --- | --- |
 | [SDD gates](sdd-gates.md) | Creating or changing a brief, specification, plan, task breakdown, approval gate, or acceptance objective; verifying objective completion. |

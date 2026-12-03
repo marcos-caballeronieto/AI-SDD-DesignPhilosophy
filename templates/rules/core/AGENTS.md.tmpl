@@ -1,0 +1,32 @@
+# {{PROJECT_NAME}} Agent Instructions
+
+## Project authority
+
+Follow the repository's existing documentation, configuration, and conventions. Keep this guidance stack-neutral and defer to more specific project instructions.
+
+## Work loop
+
+1. Inspect relevant instructions, documentation, and nearby files before changing anything.
+2. Choose Small, Standard, or Heavy SDD artifacts appropriate to the work. Tiny, clear, isolated fixes may proceed directly.
+3. For non-trivial work, clarify material uncertainty and create or update the appropriate spec and plan before implementation.
+4. Present Standard and Heavy plans for human approval and wait before implementing.
+5. Make only the requested or approved changes; preserve unrelated work and project customizations.
+6. Run the smallest relevant checks available and report what passed, failed, or could not be run.
+7. Summarize the result and remaining limitations. Do not commit unless asked.
+
+## Safety and ownership
+
+Ask before destructive actions, external side effects, or actions that expose data. Do not put secrets in source, logs, examples, or generated configuration. Instructions guide behavior; deterministic checks are required for enforceable guarantees.
+
+## Progressive disclosure
+
+Read scoped rules, skills, and checks only when relevant. Do not duplicate their detailed procedures here.
+
+<!-- sdd:managed:start -->
+## Project resources
+
+{{SDD_DOCUMENT_POINTERS}}
+{{AVAILABLE_SCOPED_RULE_POINTERS}}
+{{AVAILABLE_SKILL_POINTERS}}
+{{AVAILABLE_CHECK_POINTERS}}
+<!-- sdd:managed:end -->

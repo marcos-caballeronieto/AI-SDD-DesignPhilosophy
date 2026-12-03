@@ -29,8 +29,8 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   │   └── heavy/                  # + ADRS/000-template.md, 04-RISKS-AND-SECURITY.md
 │   ├── rules/
 │   │   ├── core/AGENTS.md.tmpl     # <150-line universal AGENTS.md with managed markers
-│   │   └── scoped/                 # sdd-gates.md, testing.md, git-hygiene.md, security.md
-│   ├── hooks/                      # Deterministic check scripts + Antigravity hooks.json template
+│   │   └── scoped/rule-template.md # Blank fill-in structure; authored rules stay in .agents/rules/
+│   ├── hooks/                      # Antigravity hooks.json template + AGENTS line-budget check
 │   └── mcp-starters/
 │       ├── typescript/             # @modelcontextprotocol/sdk + Zod + Vitest + Inspector config
 │       └── python/                 # FastMCP + Pydantic + Pytest + Inspector config
@@ -58,6 +58,8 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   └── test/                       # Unit + end-to-end scaffolding tests (fresh & existing repos)
 └── .github/workflows/ci.yml        # Schema, frontmatter, line-budget, CLI, and MCP template CI
 ```
+
+Markdown scaffolding templates use `{{UPPER_SNAKE_CASE}}` tokens as fill-in fields. These tokens are authoring placeholders, not a claim that a template renderer or CLI is implemented.
 
 ## 3. Detailed Component Specifications
 
@@ -139,7 +141,13 @@ sdd/
   - Runs end-to-end CLI tests (fresh repo init, existing repo init conflict safety, `feature new`, add, sync preserving local edits, check, mcp new).
   - Smoke-tests both TypeScript and Python custom MCP starter templates.
 
-### F. Registry and Manifest Schema Contracts
+### F. Phase 2 Antigravity Hook Template
+
+- The hook config template is intended to be copied to `.agents/hooks.json`.
+- It contains an opt-in, disabled `PostToolUse` hook for file writes/edits that invokes a Node.js helper to check the workspace `AGENTS.md` line budget (<150 lines).
+- The helper reports a failed check after the edit; this post-tool hook is diagnostic, not a blocking policy. Hard enforcement belongs in `sdd check` and CI.
+
+### G. Registry and Manifest Schema Contracts
 
 - Use JSON Schema Draft 2020-12 for repository registry and manifest contracts.
 - The MCP registry uses a versioned root with `schemaVersion`, `updatedAt`, and `mcps`. Each MCP entry records its ID, name, description, category (`docs-context`, `git-issues`, `browser-e2e`, `databases`, `design`, or `observability`), `trustTier`, `accessLevel`, `cliAlternative`, and `envVars`. Environment-variable entries are names only; catalog data must not contain secret values.
@@ -151,7 +159,7 @@ sdd/
 | Phase | Deliverable | Done Criteria |
 | :--- | :--- | :--- |
 | Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; Draft 2020-12 JSON Schemas parse and validate representative manifest and registry samples |
-| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/`, `templates/hooks/`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
+| Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/core/AGENTS.md.tmpl`, `templates/rules/scoped/rule-template.md`, `templates/hooks/hooks.json.tmpl`, `templates/hooks/check-agents-line-budget.mjs`, 7 core `skills/`, initial `registry/*.json` | All templates & skills pass schema, frontmatter, and <150-line budget checks |
 | Phase 3: Custom MCP Starters | Runnable TS & Python templates in `templates/mcp-starters/` + `build-custom-mcp` skill | Both templates install, build/typecheck, and pass unit tests cleanly |
 | Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `feature new`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
 | Phase 5: CI & Dogfooding | `.github/workflows/ci.yml` + run `sdd check` against this repo itself | All CI jobs green locally and ready for GitHub Actions |
@@ -177,6 +185,7 @@ Status checked on 2026-12-03:
 ### Phase 2 — SDD Templates, Rules & Core Skills
 
 - **Core skills:** All seven first-party skills exist. Their frontmatter delimiters are present, and each file is under 150 lines; automated frontmatter/schema and line-budget checks have not been demonstrated.
-- **Scoped rules:** The canonical rules and rule-authoring meta-rule exist under `.agents/rules/`, but the `templates/rules/` deliverable is absent.
-- **Templates:** `templates/sdd/`, `templates/rules/`, and `templates/hooks/` are absent. Specs and skills describe some intended outputs, but are not substitutes for the reusable SDD tier and feature-catalog templates, core `AGENTS.md` template, scoped-rule templates, or hook templates. These remain Phase 2 deliverables; they are not assigned to a later phase.
-- **Later validation:** CI checks are planned for Phase 5. Their later automation does not change Phase 2's requirement that the templates and skills meet the schema, frontmatter, and line-budget criteria.
+- **Scoped rules:** The canonical rules and rule-authoring meta-rule remain under `.agents/rules/`. `templates/rules/scoped/rule-template.md` provides only a blank fill-in structure; implemented rules are not copied into `templates/`.
+- **Templates:** Reusable SDD templates, `templates/rules/core/AGENTS.md.tmpl`, the blank scoped-rule template, and Antigravity hook templates are present. The hook config is disabled by default; its line-budget helper was tested at 149/150 lines and for missing/invalid workspace inputs. No implemented scoped rules are copied into `templates/`.
+- **Initial registries:** The skills and packs registries exist, but the production `registry/mcps.registry.json` remains absent; the MCP example fixture is not a production catalog.
+- **Validation:** Template JSON, placeholder syntax, local links, and the 32-line core `AGENTS.md` template were checked. Full Phase 2 template/skill schema, frontmatter, and line-budget validation has not been demonstrated. CI automation remains a Phase 5 deliverable.

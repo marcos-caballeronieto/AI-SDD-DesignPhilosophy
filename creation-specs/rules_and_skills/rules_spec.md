@@ -13,6 +13,7 @@ Define concise, stack-neutral instructions for recurring work that should be loa
 ## Scope and constraints
 
 - Canonical rule files live under `.agents/rules/` as portable Markdown.
+- The blank authoring structure is `templates/rules/scoped/rule-template.md`; it is not a home for copies of implemented rules. Authored and maintained rules remain under `.agents/rules/`.
 - The four v1 domain rules are `sdd-gates.md`, `testing.md`, `git-hygiene.md`, and `security.md`. A separate `rule-creator.md` meta-rule guides authorship of scoped rules; it is not a fifth domain rule.
 - Activate a rule only when its topic is relevant. Use metadata supported by the target agent where available, without making agent-specific syntax a requirement of the canonical rule body.
 - Create thin agent-specific adapters only when requested.

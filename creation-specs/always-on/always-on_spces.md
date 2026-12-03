@@ -73,7 +73,7 @@ The outline is a content guide, not a requirement to use these exact headings in
 - [x] Detailed procedures are linked to the appropriate scoped resource rather than duplicated.
 - [x] The Always-on guidance has corresponding pointers to available rules, skills, and deterministic checks, without presenting planned-but-unavailable resources as installed.
 
-Verification note: `AGENTS.md` is 22 lines and links to the scoped-rule index. No skills or deterministic-check configuration are currently present, and the guidance does not imply they are installed.
+Verification note: The repository's `AGENTS.md` is 22 lines and links to the scoped-rule index. First-party skills and canonical scoped rules exist in this repository; generated-project pointers must still reflect only resources selected or installed in that target project. The reusable `AGENTS.md` template and deterministic hook configuration are separate Phase 2 deliverables.
 
 ## Open decisions
 
