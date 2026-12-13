@@ -205,4 +205,4 @@ Status checked on 2026-12-13 — **implementation present; acceptance closure re
 - **Platform scope:** Windows with Node.js 20 is the required verification platform. Linux and macOS runs are optional portability checks and do not block completion.
 - **Behavior:** The CLI implements `sdd init`, and declining the optional third-party fetch confirmation continues with the first-party bootstrap only.
 - **Verification:** Windows typecheck, unit tests, E2E tests, build, package dry-run, and a manual initialization smoke test have passed locally.
-- **Remaining evidence:** Phase 4 is not marked complete until all nine CLI acceptance objectives have their specified evidence. In particular, broader safety and third-party fetch/rollback scenarios remain to be demonstrated.
+- **Remaining evidence:** Phase 4 is not marked complete until the revised nine CLI objectives have their specified Windows evidence. Required automated evidence includes all mode/tier combinations, critical safety and rollback cases, and mocked third-party authorization/pin/limit/failure behavior. Linux/macOS runs and live GitHub fetches are optional.

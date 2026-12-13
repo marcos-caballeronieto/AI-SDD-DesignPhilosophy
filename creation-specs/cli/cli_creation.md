@@ -326,49 +326,49 @@ Do not add post-initialization commands as a convenience. Any future request for
 
 - **Outcome:** The CLI initializes an agent-ready project and is not required for ongoing work.
 - **Acceptance measure:** The public project command surface contains only `sdd init`, plus help/version. No agent invocation, feature workflow, add, sync, check, list, or MCP-generation command exists.
-- **Evidence:** CLI help/command-tree tests; inspect generated project with the CLI unavailable and verify that all copied instructions/templates remain usable as files.
+- **Evidence:** Automated help/command-tree assertions and an initialization test that checks generated resources remain usable as files without invoking the CLI again.
 
 ### OBJ-02 — Complete SDD initialization
 
 - **Outcome:** MVP and feature modes create the selected tier's SDD docs, inventory, core skills, rules, templates, starters, and manifest.
 - **Acceptance measure:** Expected paths and content are present; every manifest entry points to an existing path and the manifest validates against schema version 1.
-- **Evidence:** End-to-end tests against expected directory trees and manifest-schema validation.
+- **Evidence:** Automated MVP and feature E2E cases for Small, Standard, and Heavy; assert expected paths, manifest targets, and schema validity.
 
 ### OBJ-03 — Agent-neutral handoff
 
 - **Outcome:** A developer can hand the initialized project to a coding agent without running the CLI again.
 - **Acceptance measure:** `AGENTS.md` links only to installed resources, remains under 150 lines, and the package does not require the CLI at runtime.
-- **Evidence:** Generated-file assertions, line-count test, and package-removal/use-files-only test.
+- **Evidence:** Automated generated-file assertions verify pointer targets exist and the line count is below 150; packaged-resource tests verify all required assets are included.
 
 ### OBJ-04 — Safe initialization
 
 - **Outcome:** Initialization preserves existing project work and stays within the project root.
 - **Acceptance measure:** Any conflict is detected before writes; path traversal and symlink escapes are rejected; dry-run and cancellation leave the filesystem unchanged.
-- **Evidence:** E2E tests for empty and populated projects, conflicts, traversal, symlinks, dry-run, cancellation, and rollback.
+- **Evidence:** Automated tests cover conflicting files and malformed manifests, traversal and symlink escapes, unchanged files after dry-run/cancellation, and rollback after an injected write failure. No symlink-creation privilege is required on Windows; where symlink creation is unavailable, test the path-validation helper and document that platform limitation.
 
 ### OBJ-05 — Correct SDD modes and tiers
 
 - **Outcome:** MVP and first-feature initialization render the appropriate template set.
 - **Acceptance measure:** Small, Standard, and Heavy layouts match this specification; authoring placeholders remain; feature IDs and inventory links are valid.
-- **Evidence:** Parameterized tests for each mode/tier and template-token assertions.
+- **Evidence:** Automated parameterized E2E tests cover all six mode/tier combinations and assert document sets, retained authoring placeholders, feature ID, and inventory link.
 
 ### OBJ-06 — Explicit third-party opt-in
 
 - **Outcome:** Optional third-party skills and bundles can be installed during initialization only by explicit selection and authorization.
-- **Acceptance measure:** The default installs none; interactive selection requires a final confirmation; non-interactive selection requires `--fetch-third-party`; only immutable catalog pins are fetched; skipped items can be handled later through the documented manual/agent-led route.
-- **Evidence:** HTTP-spy tests for no network by default and exact pinned requests when opted in; bundle composition, compatibility/license display, file limits, rollback, and manifest tests.
+- **Acceptance measure:** The default installs none; interactive selection requires a final confirmation and declining continues with first-party setup only; non-interactive selection requires `--fetch-third-party`; requests are restricted to immutable catalog pins and validated regular files; skipped items remain available through the documented manual/agent-led route.
+- **Evidence:** Automated tests with mocked GitHub API responses prove no request by default or on decline, exact pinned requests after authorization, bundle composition, license/source reporting and license-file handling, file limits, rejection of redirects/unpinned or invalid content, rollback on failure, and accurate manifest entries. A live GitHub fetch is an optional manual smoke test, not a completion requirement.
 
 ### OBJ-07 — No agent or project execution
 
 - **Outcome:** The initializer never performs project work or invokes an agent.
 - **Acceptance measure:** Tests prove no project commands, package-manager calls, hooks, agent launches, MCP launches, or execution of downloaded content.
-- **Evidence:** Subprocess spies across successful and failing `init` paths.
+- **Evidence:** Automated subprocess spies confirm no child process is started on successful initialization and representative validation, conflict, fetch, and write-failure paths.
 
 ### OBJ-08 — Windows package support
 
 - **Outcome:** The CLI package installs and initializes projects on the required Windows platform.
 - **Acceptance measure:** Clean install, typecheck, unit tests, E2E tests, build, and resource packaging pass on Windows with Node.js 20. Linux and macOS checks may be run as optional portability checks but are not required for completion.
-- **Evidence:** Windows/Node.js 20 test results and `npm pack --dry-run`.
+- **Evidence:** Windows/Node.js 20 results for `npm ci`, the required test commands, build, help/version, `npm pack --dry-run`, and packaged invocation from outside the repository. Linux/macOS runs and live network fetching are optional.
 
 ### OBJ-09 — Accurate handoff documentation
 
@@ -402,16 +402,14 @@ npm pack --dry-run
 
 Required end-to-end scenarios:
 
-1. Empty directory, default MVP/Standard initialization.
-2. MVP initialization for Small and Heavy tiers.
-3. Feature-mode initialization with a valid `--feature` slug and each tier.
-4. Interactive collection of missing values and non-interactive missing-argument errors.
-5. Existing conflicting files, malformed manifest, repeated init, `--dry-run`, `--yes`, and cancellation.
-6. Invalid/traversal/slash-containing slugs and project names.
-7. Generated AGENTS line limit, managed pointers, exact core resources, retained template tokens, and valid manifest.
-8. Third-party opt-in defaults, individual skills, bundle expansion, immutable source pins, and explicit network authorization.
-9. No project command, package install, hook, agent, or MCP execution; no third-party content execution.
-10. Windows path behavior and operation without symlink privileges.
-11. Packaged invocation from outside the repository root.
+1. MVP and feature modes at each of Small, Standard, and Heavy; assert the exact selected documents, inventory, and feature metadata.
+2. Interactive prompt flow for missing values, non-interactive feature-mode missing-argument errors, help/version, and generated-resource handoff.
+3. Conflicts, malformed manifest, repeat initialization, dry-run, cancellation, invalid names/slugs, traversal, symlink escape, and injected write failure/rollback.
+4. Generated `AGENTS.md` line limit and installed-resource pointers, core resource set, retained template placeholders, and schema-valid manifest whose targets exist.
+5. Third-party default-none and decline behavior, selected skill and bundle expansion, authorization requirements, exact pinned requests, licensing files, size limits, redirect/revision rejection, failure rollback, and manifest provenance using mocked HTTP responses.
+6. Subprocess spies on successful and failing paths to prove the CLI does not run project commands, package managers, hooks, agents, MCPs, or downloaded content.
+7. Windows path behavior without requiring symlink privileges.
+8. Clean Node.js 20 install, typecheck, unit/E2E suites, build, help/version, `npm pack --dry-run`, and invocation from outside the repository directory.
+9. Execute documented README commands and confirm examples and output paths match behavior.
 
-Run the required suite on Windows using Node.js 20. Linux and macOS runs are optional portability checks and do not block completion. The CLI is complete only when all nine objectives have evidence, including Windows evidence for OBJ-08. Project-level SDD checks and agent work are deliberately outside the CLI's acceptance criteria.
+Run the required suite on Windows using Node.js 20. Linux/macOS runs and live network fetching are optional portability/manual checks and do not block completion. The CLI is complete only when all nine objectives have the automated or documented Windows evidence above. Project-level SDD checks and agent work are deliberately outside the CLI's acceptance criteria.
