@@ -14,7 +14,7 @@ These files are the curated source in this repository. When copied into a target
 | [code-review-and-audit](code-review-and-audit/SKILL.md) | Reviewing a change or code area without making edits. |
 | [systematic-debugging](systematic-debugging/SKILL.md) | Diagnosing and fixing a reported failure using evidence. |
 | [security-baseline](security-baseline/SKILL.md) | Making or assessing a security-relevant change. |
-| [build-custom-mcp](build-custom-mcp/SKILL.md) | Creating a small custom MCP server with a supported language stack. |
+| [build-custom-mcp](build-custom-mcp/SKILL.md) | Finding or evaluating MCP options before creating a custom server. |
 
 ## Third-party skills
 

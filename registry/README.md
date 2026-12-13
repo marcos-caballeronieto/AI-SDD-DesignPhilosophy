@@ -18,6 +18,12 @@ The [MCP registry](./mcps.registry.json) currently lists one provider-operated o
 
 `accessLevel` reflects the entry's broad capability: read-write servers may mutate external state even when a read-only mode or narrower permissions are available. Review provider permissions before use, scope access to the intended project or organization, use read-only modes when practical, and isolate browser testing. `envVars` contains variable names only; an empty list means the catalog entry does not require environment variables, though authentication may still be handled through OAuth or a stored login. Never put credential values in this catalog.
 
+### Search before adding or creating
+
+When a project needs an MCP, search this registry first by capability; the category labels alone do not guarantee a match. If no entry adequately fits, search public MCP registries/directories and verify candidates against provider documentation or canonical upstream sources. Compare them with local CLI, API/client, skill, and documentation alternatives before recommending an MCP or creating a custom server. Search results and directory listings are leads, not verification.
+
+Discovery does not authorize installation or configuration. Get the user's explicit approval before adding an external MCP to a project, changing this registry, or installing/configuring a candidate. For the custom-server discovery and creation workflow, see [the MCP creation specification](../creation-specs/mcp/mcp_creation.md) and [the build-custom-mcp skill](../skills/build-custom-mcp/SKILL.md).
+
 ## “Other” discovery and adaptation
 
 The installed helper is an adapted copy of the pinned [Vercel `find-skills` source](https://github.com/vercel-labs/skills/tree/e7fd0e9e52f029fe87729d8185cb8caf7049f678/skills/find-skills). Its upstream version scored 19/25 with Safety 3/5, below the standard admission bar. It is included by explicit exception for this repository only; the local adaptation removes installation steps and is not selectable for target projects.
