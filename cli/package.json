@@ -1,0 +1,35 @@
+{
+  "name": "sdd-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-time SDD project bootstrapper",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "sdd": "./dist/index.js"
+  },
+  "scripts": {
+    "prepare:resources": "node ./scripts/copy-resources.mjs",
+    "build": "npm run prepare:resources && tsc -p tsconfig.json",
+    "typecheck": "npm run prepare:resources && tsc -p tsconfig.json --noEmit",
+    "test": "npm run prepare:resources && vitest run test/unit test/integration",
+    "test:e2e": "npm run prepare:resources && vitest run test/e2e",
+    "check": "npm run typecheck && npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "@inquirer/prompts": "7.8.6",
+    "ajv": "8.20.0",
+    "commander": "14.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  },
+  "files": [
+    "dist",
+    "assets"
+  ]
+}

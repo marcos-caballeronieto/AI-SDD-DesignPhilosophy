@@ -2,7 +2,7 @@
 
 A starting point for AI-assisted, Spec-Driven Development (SDD). The project aims to provide a curated source of reusable agent instructions, skills, templates, deterministic checks, and Model Context Protocol (MCP) resources, so each project can adopt only the support it needs.
 
-> **Project status:** The first-party core skills are available in [skills/](./skills/), the repository-local `find-skills` helper is installed in [.agents/skills/](./.agents/skills/), and reviewed opt-in third-party choices, the `frontend-web` bundle, and the production MCP catalog are listed in [registry/](./registry/). Phase 2 SDD, rules, and hook templates are available under [templates/](./templates/); Phase 2 is almost complete while comprehensive checks await Phase 5. The CLI and CI described in the architecture are not yet implemented. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
+> **Project status:** The first-party core skills are available in [skills/](./skills/), the repository-local `find-skills` helper is installed in [.agents/skills/](./.agents/skills/), reviewed opt-in third-party choices and the `frontend-web` bundle are listed in [registry/](./registry/), and the SDD templates and core resources are available under [templates/](./templates/). The Phase 4 `sdd init` bootstrap CLI is implemented under [cli/](./cli/); Phase 5 CI and comprehensive repository checks remain. The architecture and planned deliverables are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
 
 ## Design principles
 
@@ -22,7 +22,7 @@ The project is organized around four layers:
 3. **Deterministic guardrails**: scripts and hooks that enforce objective checks.
 4. **MCP integrations**: a curated catalog and custom-server starters for cases that need external services or stateful integrations.
 
-The planned `sdd init` CLI is a one-time project bootstrapper. It copies portable SDD instructions, skills, rules, and templates into a project so the developer can continue with their chosen coding agents. It will also offer an explicit opt-in for reviewed, pinned third-party skills or bundles; none are included by default. The CLI is not intended for ongoing SDD work and is not available yet.
+The `sdd init` CLI is a one-time project bootstrapper. It copies portable SDD instructions, skills, rules, and templates into a project so the developer can continue with their chosen coding agents. It also offers an explicit opt-in for reviewed, pinned third-party skills or bundles; none are included by default. The CLI is not intended for ongoing SDD work.
 
 ## Documentation
 
@@ -47,7 +47,16 @@ Each specification should define measurable `OBJ-xx` acceptance objectives and s
 
 ## Getting started
 
-There is no installer or CLI to run yet. To review the available core skills and optional third-party choices, start with [skills/README.md](./skills/README.md) and [registry/README.md](./registry/README.md). For the project vision and planned implementation, see [Repo_creation.md](./creation-specs/Repo_creation.md).
+Build and run the one-time bootstrapper from [cli/](./cli/):
+
+```powershell
+cd cli
+npm ci
+npm run build
+node .\dist\index.js init --yes
+```
+
+To review the available core skills and optional third-party choices, start with [skills/README.md](./skills/README.md) and [registry/README.md](./registry/README.md). CLI usage is documented in [cli/README.md](./cli/README.md).
 
 ## Roadmap
 
