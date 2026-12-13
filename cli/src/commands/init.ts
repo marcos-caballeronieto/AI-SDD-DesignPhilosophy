@@ -153,7 +153,10 @@ export async function initProject(projectRoot: string, options: InitOptions): Pr
       if (skill.licenseFile) console.log(`  License file: ${skill.licenseFile}`);
     }
     const authorized = await promptConfirm("Fetch and install the selected pinned third-party content?");
-    if (!authorized) throw new Error("Third-party fetching was declined. No files were changed.");
+    if (!authorized) {
+      selectedSkills.length = 0;
+      console.log("Third-party selection declined; continuing without optional content.");
+    }
   }
 
   const existingManifest = path.join(projectRoot, "sdd.manifest.json");

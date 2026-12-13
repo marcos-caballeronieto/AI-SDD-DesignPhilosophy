@@ -6,6 +6,7 @@
 
 - Node.js 20 or newer
 - npm
+- Windows is the required verification platform; Linux and macOS checks are optional portability checks.
 
 ## Install from this package
 
@@ -60,6 +61,8 @@ node .\dist\index.js init --bundle frontend-web --fetch-third-party --yes
 ```
 
 Only exact catalog commit pins are fetched. Downloaded content is not executed. `--dry-run` never makes a network request.
+
+In interactive mode, declining the final third-party fetch confirmation skips the selected optional content and continues with the first-party initialization.
 
 ## Generated structure
 

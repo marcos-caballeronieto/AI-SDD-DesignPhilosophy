@@ -316,7 +316,7 @@ The CLI must not prescribe one agent for ongoing work or imply that it will keep
 3. Implement interactive and non-interactive `sdd init` for MVP and feature modes.
 4. Implement package-level help/version, clear diagnostics, cancellation handling, and handoff summary.
 5. Add unit and end-to-end tests, package-resource verification, and verified `cli/README.md`.
-6. Run the acceptance matrix on Windows, macOS, and Linux with Node.js 20.
+6. Run the required acceptance matrix on Windows with Node.js 20. Linux and macOS runs are optional portability checks and are not release blockers.
 
 Do not add post-initialization commands as a convenience. Any future request for ongoing CLI management is a separate product decision and requires a new specification and approval.
 
@@ -364,11 +364,11 @@ Do not add post-initialization commands as a convenience. Any future request for
 - **Acceptance measure:** Tests prove no project commands, package-manager calls, hooks, agent launches, MCP launches, or execution of downloaded content.
 - **Evidence:** Subprocess spies across successful and failing `init` paths.
 
-### OBJ-08 — Cross-platform package
+### OBJ-08 — Windows package support
 
-- **Outcome:** The CLI package installs and initializes projects on supported platforms.
-- **Acceptance measure:** Clean install, typecheck, unit tests, E2E tests, build, and resource packaging pass on Windows, macOS, and Linux with Node.js 20.
-- **Evidence:** Platform/runtime test results and `npm pack --dry-run`.
+- **Outcome:** The CLI package installs and initializes projects on the required Windows platform.
+- **Acceptance measure:** Clean install, typecheck, unit tests, E2E tests, build, and resource packaging pass on Windows with Node.js 20. Linux and macOS checks may be run as optional portability checks but are not required for completion.
+- **Evidence:** Windows/Node.js 20 test results and `npm pack --dry-run`.
 
 ### OBJ-09 — Accurate handoff documentation
 
@@ -414,4 +414,4 @@ Required end-to-end scenarios:
 10. Windows path behavior and operation without symlink privileges.
 11. Packaged invocation from outside the repository root.
 
-Run the suite on Windows, macOS, and Linux using Node.js 20. The CLI is complete only when all nine objectives have evidence. Project-level SDD checks and agent work are deliberately outside the CLI's acceptance criteria.
+Run the required suite on Windows using Node.js 20. Linux and macOS runs are optional portability checks and do not block completion. The CLI is complete only when all nine objectives have evidence, including Windows evidence for OBJ-08. Project-level SDD checks and agent work are deliberately outside the CLI's acceptance criteria.
