@@ -20,12 +20,12 @@ Choose a tool based on what the task needs to do, not on which integration is ne
 
 ## Examples from this project
 
-- Use the proposed **`sdd` CLI** for repeatable local tasks such as initializing SDD files or checking document structure. Its commands are planned; consult the README for availability rather than assuming they exist.
+- Use the proposed **`sdd init` CLI** once to bootstrap portable SDD instructions and templates into a project. Use the project's chosen coding agents and installed skills for ongoing SDD and software-development work. The CLI is planned, not available yet.
 - Use an **SDD skill** to guide an agent through interviewing, writing a specification, planning tasks, or checking objectives against evidence.
 - Use a **test, script, hook, or CI job** to enforce a measurable condition such as schema validity or an `AGENTS.md` line limit.
 - Consider a **custom MCP** when a project needs a focused, structured connection to an external or stateful system and local commands are not an adequate fit.
 
-These are distinct responsibilities and can be combined. For example, a skill can direct an agent to run a local CLI, and a deterministic check can verify the result. Do not treat the combination as proof unless the check actually ran and its result is available.
+These are distinct responsibilities and can be combined. For example, the bootstrap CLI can copy a skill into a project, after which an agent uses it while project tests or CI verify results. Do not treat the presence of instructions as proof that a check ran.
 
 ## Adoption checklist
 

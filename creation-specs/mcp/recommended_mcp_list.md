@@ -4,7 +4,7 @@
 
 This document lists the external MCP recommendations considered for this repository. It is a human-readable research and adoption reference, not an install manifest.
 
-Catalog inclusion or a recommendation in this document does not install or enable an MCP in a project. Target projects must explicitly select any MCP through the future `sdd add mcp <id>` command.
+Catalog inclusion or a recommendation in this document does not install or enable an MCP in a project. After project bootstrap, the project owner and their chosen agent must evaluate and explicitly approve any MCP setup; the `sdd` bootstrap CLI does not install or configure MCPs.
 
 ## Existing inventory check
 
@@ -15,7 +15,7 @@ The repository already has a machine-readable MCP catalog:
 - `registry/schemas/mcps-registry.schema.json` defines the MCP registry contract.
 - `registry/examples/mcps.registry.example.json` provides a representative registry entry.
 - `registry/README.md` documents opt-in selection and the CLI-before-MCP adoption rule.
-- `creation-specs/Repo_creation.md` defines the catalog, custom MCP builder, and later CLI integration.
+- `creation-specs/Repo_creation.md` defines the catalog and custom MCP builder; the bootstrap CLI does not integrate or install MCPs.
 
 Before this document was created, no separate external-MCP recommendation list existed. This file supplements the machine-readable catalog with a concise disposition and adoption guidance; `registry/mcps.registry.json` remains the source of truth for machine-readable catalog data.
 

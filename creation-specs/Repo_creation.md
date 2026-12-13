@@ -1,6 +1,6 @@
 ## 1. Vision & Core Design Philosophy
 
-Build a personal-first, open-source-ready Spec-Driven Development (SDD) starter ecosystem for AI-assisted software engineering: a Git repository acting as the curated source of truth plus a lightweight TypeScript CLI (`sdd`) that scaffolds and safely updates only what a given project actually needs.
+Build a personal-first, open-source-ready Spec-Driven Development (SDD) starter ecosystem for AI-assisted software engineering: a Git repository acting as the curated source of truth plus a lightweight TypeScript CLI (`sdd`) that bootstraps a project with portable SDD instructions and resources for use by the developer's chosen AI agents.
 
 ### The 4-Layer Architecture Rule
 
@@ -47,13 +47,13 @@ AI-SDD-DesingPhilosophy/            # Docs/metadata use "DesignPhilosophy" (fold
 │   ├── skills.registry.json        # Reviewed, pinned, opt-in third-party skills
 │   ├── mcps.registry.json          # Categorized MCPs (trust tier, risk level, env vars, CLI alt)
 │   └── packs.registry.json         # universal-core + opt-in third-party skill bundles; stack packs later
-├── cli/                            # TypeScript/Node.js CLI (`sdd`)
+├── cli/                            # One-time TypeScript/Node.js project bootstrapper (`sdd init`)
 │   ├── package.json
 │   ├── tsconfig.json
 │   ├── src/
 │   │   ├── index.ts                # CLI entrypoint
-│   │   ├── commands/               # init, feature, add, sync, check, list, mcp-new
-│   │   ├── core/                   # manifest, managed-block merger, pinned fetcher, adapters
+│   │   ├── commands/               # init
+│   │   ├── core/                   # resources, manifest, templates, safe file operations
 │   │   └── ui/                     # Interactive prompts
 │   └── test/                       # Unit + end-to-end scaffolding tests (fresh & existing repos)
 └── .github/workflows/ci.yml        # Schema, frontmatter, line-budget, CLI, and MCP template CI
@@ -69,7 +69,7 @@ Default loop in scaffolded projects: `Spec → Plan → [Human Approval Gate] �
 
 #### Two Spec-Planning Options (Scopes)
 
-The spec-planning loop supports two explicit modes, selectable via CLI or the `sdd-interview-and-spec` / `sdd-plan-and-tasks` skills:
+The initial project setup supports two modes, selected during `sdd init`. After setup, the `sdd-interview-and-spec` / `sdd-plan-and-tasks` skills guide the agents and users through later project or feature planning:
 
 1. **Option 1 — Project MVP + Feature Inventory (`mvp` mode):**
    - Defines the initial **MVP** spec and plan inside `sdd/mvp/` (scoped strictly to what ships first).
@@ -116,38 +116,35 @@ sdd/
   - `trustTier`: `official` | `partner` | `community`
   - `accessLevel`: `read-only` | `read-write`, reflecting broad capability even when a server offers a read-only mode
   - `cliAlternative`: notes when a local CLI is preferable
-  - `envVars`: environment-variable names used by the documented setup (empty when none are needed) — CLI writes names to `.env.example` and parameterized MCP config, never plaintext secrets.
-- Presence in the catalog does not install or activate an MCP; target projects add one only through an explicit `sdd add mcp <id>` selection.
-- **Custom MCP Builder (`sdd mcp new <name> --lang ts|py`):**
-  - Scaffolds a clean, runnable TypeScript (`@modelcontextprotocol/sdk` + Zod + Vitest) or Python (FastMCP + Pydantic + Pytest) MCP server with 1 example read-only tool, strict input/output schemas, error handling, unit test, and MCP Inspector command.
-  - Paired with the `build-custom-mcp` skill so agents follow best practices (small focused toolsets, clear schemas, safe defaults).
+  - `envVars`: environment-variable names used by the documented setup (empty when none are needed); project owners configure them through their chosen agent or MCP tooling and must never put plaintext secrets in generated configuration.
+- Presence in the catalog does not install or activate an MCP. A project owner and their chosen agent evaluate and configure one only after explicit selection and approval.
+- **Custom MCP Builder:** Runnable TypeScript and Python starter templates are provided for developers and agents. The `build-custom-mcp` skill guides their use. The project bootstrap CLI does not create, install, configure, or launch MCP servers.
 
-### D. CLI Command Surface (`sdd`) & Manifest Sync
+### D. Project Bootstrap CLI (`sdd`)
 
-- `sdd init` — Interactive setup (`--mode mvp|feature`, `--tier`, `--dry-run`, `--agent`, `--yes`). Defaults to initializing `sdd/mvp/` + `sdd/FEATURES.md`. Never installs third-party skills or bundles unless explicitly selected. Safely works on both empty and existing repos (never blindly overwrites existing files). Writes `sdd.manifest.json`.
-- `sdd feature new <slug> [--tier small|standard|heavy]` — Scaffolds a dedicated per-feature folder at `sdd/features/<slug>/` using the chosen tier templates and registers/links it in `sdd/FEATURES.md`.
-- `sdd add <skill|rule|mcp> [id]` — Adds individual modules post-init and updates `sdd.manifest.json`.
-- `sdd sync` — Upgrades managed core skills/rules and `<!-- sdd:managed:start/end -->` blocks in `AGENTS.md` without clobbering project-local customizations (supports `--dry-run`).
-- `sdd check` — Validates `AGENTS.md` line budget (<150 lines), `sdd/FEATURES.md`, `sdd/mvp/`, and all `sdd/features/*/` folders for SDD doc & `OBJ-xx` completeness, absence of plaintext secrets in MCP configs, and runs project-declared verification commands.
-- `sdd mcp new <name> --lang ts|py` — Scaffolds a custom MCP server.
-- `sdd list [skills|mcps|rules]` — Displays curated entries with rubric scores, trust tiers, and token estimates; skill listings include optional third-party catalog entries and bundles without installing them.
+- `sdd init` is the only project command. It runs once to copy the portable `AGENTS.md`, first-party core skills and rules, SDD templates, local MCP starter templates, and `sdd.manifest.json` into a target project. The interactive flow offers an explicit opt-in for reviewed, pinned third-party skills or bundles; none are installed by default.
+- It supports initial `mvp` or `feature` mode and Small, Standard, or Heavy tier selection. MVP mode is the default; feature mode creates the first feature folder.
+- Initialization uses packaged local resources by default. It fetches third-party skill/bundle content only after explicit selection and confirmation of its immutable source and license details. It never invokes an AI agent, runs project commands, installs packages, configures MCPs, or adds agent-specific configuration.
+- It refuses conflicting files rather than overwriting them and supports a dry run.
+- After initialization, developers use their chosen coding agents and the generated instructions/skills for SDD work. The CLI is not used for feature planning, implementation, synchronization, checking, catalog browsing, or MCP creation. Third-party resources skipped during initialization may be added later manually or by a chosen agent under the same registry approval policy; no post-init CLI installer is included.
+- The full CLI contract and acceptance criteria are in [the CLI bootstrap specification](cli/cli_creation.md).
 
 ### E. Two-Level Verification & Objectives System
 
 - **Target-Project Verification Contract:**
   - Every spec (in `sdd/mvp/` or any `sdd/features/<feature-slug>/`) defines measurable `OBJ-xx` acceptance objectives paired with explicit proof (unit/integration test, command output, or manual check).
-  - `sdd-verify-objectives` skill + `sdd check` + optional pre-commit/agent hooks enforce that checks pass before completion.
+  - `sdd-verify-objectives` skill guides evidence review; project tests/scripts, CI, and optional hooks provide deterministic checks. The bootstrap CLI does not run target-project verification.
 - **Starter-Repo CI:**
   - Validates all `registry/*.json` against schemas.
   - Validates `SKILL.md` frontmatter and `AGENTS.md.tmpl` line budget.
-  - Runs end-to-end CLI tests (fresh repo init, existing repo init conflict safety, `feature new`, add, sync preserving local edits, check, mcp new).
+  - Runs end-to-end bootstrap tests for fresh and existing repositories, all SDD modes/tiers, conflict safety, dry-run, manifest validity, and packaged-resource availability.
   - Smoke-tests both TypeScript and Python custom MCP starter templates.
 
 ### F. Phase 2 Antigravity Hook Template
 
 - The hook config template is intended to be copied to `.agents/hooks.json`.
 - It contains an opt-in, disabled `PostToolUse` hook for file writes/edits that invokes a Node.js helper to check the workspace `AGENTS.md` line budget (<150 lines).
-- The helper reports a failed check after the edit; this post-tool hook is diagnostic, not a blocking policy. Hard enforcement belongs in `sdd check` and CI.
+- The helper reports a failed check after the edit; this post-tool hook is diagnostic, not a blocking policy. Hard enforcement belongs in deterministic project checks and CI, not the bootstrap CLI.
 
 ### G. Registry and Manifest Schema Contracts
 
@@ -163,15 +160,15 @@ sdd/
 | Phase 1: Foundation & Schemas | Updated `README.md`, `docs/` (philosophy, CLI vs Skill vs MCP matrix, rubric, adapters), `registry/schemas/` | All core docs complete; Draft 2020-12 JSON Schemas parse and validate representative manifest and registry samples |
 | Phase 2: SDD Templates, Rules & Core Skills | `templates/sdd/` (`project/FEATURES.md` + Small/Standard/Heavy tier templates for MVP & per-feature folders), `templates/rules/core/AGENTS.md.tmpl`, `templates/rules/scoped/rule-template.md`, `templates/hooks/hooks.json.tmpl`, `templates/hooks/check-agents-line-budget.mjs`, 7 core `skills/`, initial `registry/*.json` including `registry/mcps.registry.json` | Deliverables and initial registries are present; targeted checks pass, and comprehensive template/skill validation is completed by Phase 5 CI |
 | Phase 3: Custom MCP Starters | Runnable TypeScript and Python templates in `templates/mcp-starters/` + `build-custom-mcp` skill | TypeScript passes install/build/tests on Node.js 20; Python declares a 3.10 minimum, targets 3.10 in static checks, and passes install/typecheck/tests on its default Python 3.14 runtime; both pass stdio MCP smoke checks |
-| Phase 4: Interactive CLI (`sdd`) | `cli/` implementing `init`, `feature new`, `add`, `sync`, `check`, `list`, `mcp new`, manifest tracking, managed-block merging, pinned external fetching | Full automated test suite passes on fresh and pre-existing temp repos (Windows-safe file copies, no symlink assumptions) |
-| Phase 5: CI & Dogfooding | `.github/workflows/ci.yml` + run `sdd check` against this repo itself | All CI jobs green locally and ready for GitHub Actions |
+| Phase 4: Project Bootstrap CLI (`sdd init`) | `cli/` implementing one-time initialization of portable SDD instructions, selected tier/mode templates, first-party core skills/rules, opt-in pinned third-party skills/bundles, MCP starter templates, and manifest tracking | Automated bootstrap tests pass on fresh and pre-existing temporary projects (Windows-safe file copies, no symlink assumptions); optional content is fetched only after explicit opt-in; generated projects work without the CLI |
+| Phase 5: CI & Dogfooding | `.github/workflows/ci.yml` + deterministic repository checks and bootstrap smoke test | All CI jobs green locally and ready for GitHub Actions |
 | v2+ (Post-MVP) | Stack packs (Web, Python, AI/Agents, CLI), optional LLM-judge skill eval harness, Antigravity plugin packaging | Plugs directly into `packs.registry.json` without changing core architecture |
 
 ## 5. Key Engineering Guardrails to Watch During Build
 
 - **Windows compatibility:** Prefer managed file copies tracked via `sdd.manifest.json` over symlinks (symlinks often fail without Developer Mode/admin rights on Windows).
 - **Supply-chain safety for external skills:** Require pinned commit SHAs or immutable tags in `skills.registry.json` and print the source URL/ref before downloading.
-- **No context bloat by construction:** Enforce the <150-line limit on `AGENTS.md` programmatically in both repo CI and `sdd check`.
+- **No context bloat by construction:** Enforce the <150-line limit on generated `AGENTS.md` in bootstrap tests and repository CI.
 
 ## Phase 1 and 2 completion
 

@@ -37,6 +37,6 @@ Before delivering an adapter, confirm that its links or references resolve and t
 
 ## Scope and implementation status
 
-This guidance does not specify exact adapter schemas, discovery mechanics, or synchronization behavior for any agent. Those details depend on the target agent and should be confirmed before implementation. The proposed `sdd` CLI may later support optional adapters, but the CLI is not available unless the [project README](../README.md) says otherwise.
+This guidance does not specify exact adapter schemas, discovery mechanics, or synchronization behavior for any agent. Those details depend on the target agent and should be confirmed before implementation. The planned one-time `sdd init` bootstrap emits portable resources; it does not configure or synchronize agent-specific adapters. Optional adapters require a separate documented and verified decision.
 
 See the [design philosophy](philosophy.md) and [repository blueprint](../creation-specs/Repo_creation.md) for the portable-first architecture.

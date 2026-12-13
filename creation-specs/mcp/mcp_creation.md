@@ -4,7 +4,7 @@
 
 This document specifies the repository's custom MCP builder and the Phase 3 TypeScript and Python starter templates.
 
-Phase 3 creates runnable templates only. It does not implement the later `sdd mcp new` CLI command, external-MCP catalog behavior, or MCP installation flow.
+Phase 3 creates runnable templates only. The one-time SDD bootstrap CLI copies these local starters into a project but does not create, install, configure, or launch an MCP. Developers and their chosen agents may use the starters later, following this specification and the `build-custom-mcp` skill. The CLI does not implement external-MCP catalog selection or installation.
 
 External MCP recommendations are maintained separately in `recommended_mcp_list.md`.
 

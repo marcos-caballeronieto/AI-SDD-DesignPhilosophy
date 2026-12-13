@@ -4,7 +4,7 @@
 
 This document defines the requirements and proposed structure for the always-on agent instructions generated for a project. It is a planning spec, not the final `AGENTS.md` template.
 
-The source architecture and workflow are in [Repo_creation.md](../Repo_creation.md), especially the four-layer architecture, tiered SDD workflow, CLI sync behavior, and engineering guardrails.
+The source architecture and workflow are in [Repo_creation.md](../Repo_creation.md), especially the four-layer architecture, tiered SDD workflow, one-time CLI bootstrap behavior, and engineering guardrails.
 
 ## Purpose
 

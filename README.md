@@ -22,7 +22,7 @@ The project is organized around four layers:
 3. **Deterministic guardrails**: scripts and hooks that enforce objective checks.
 4. **MCP integrations**: a curated catalog and custom-server starters for cases that need external services or stateful integrations.
 
-The planned `sdd` CLI will help projects initialize and maintain this setup. Its proposed commands include `init`, `add`, `sync`, `check`, `list`, and `mcp new`. These commands and components are goals, not available functionality yet.
+The planned `sdd init` CLI is a one-time project bootstrapper. It copies portable SDD instructions, skills, rules, and templates into a project so the developer can continue with their chosen coding agents. It will also offer an explicit opt-in for reviewed, pinned third-party skills or bundles; none are included by default. The CLI is not intended for ongoing SDD work and is not available yet.
 
 ## Documentation
 
@@ -56,7 +56,7 @@ The design document outlines these implementation phases:
 1. Foundation documentation and schemas.
 2. SDD templates, rules, and core skills.
 3. TypeScript and Python MCP starter projects.
-4. The interactive `sdd` CLI.
-5. CI and dogfooding the CLI against this repository.
+4. The one-time `sdd init` project bootstrapper.
+5. CI and validation of the bootstrap package and generated resources.
 
 The architecture and detailed completion criteria are in [Repo_creation.md](./creation-specs/Repo_creation.md).

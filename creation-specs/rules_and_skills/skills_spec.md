@@ -191,7 +191,8 @@ The initial comparison and accept/reject/defer decisions are recorded in `skill-
 - [x] External research uses primary-source verification and immutable commit references for catalog entries; no external skills were installed.
 - [x] The numeric external-skill admission cutoff is approved and recorded; the machine-readable registry and schemas are defined.
 
-## Open decisions for implementation
+## CLI boundary
 
-- Define the future CLI's exact selection commands, target-agent copy behavior, and validation of installed content against pins and licenses.
-- Verify commands and starter templates against the repository state when the skills are authored; this spec does not assert that they already exist.
+The planned CLI initializes a project with portable first-party instructions and resources, and offers an explicit opt-in to install reviewed, pinned third-party skills or bundles during initialization. It does not provide post-init skill selection or installation commands. If a user skips optional content during initialization, a chosen agent or the user may add it manually by following the review, pin, license, attribution, manifest, and approval policies in this specification and the registry README. The repository-local `find-skills` helper remains discovery-only and cannot install skills.
+
+Verify commands and starter templates against the repository state when the skills are authored; this spec does not assert that they already exist.

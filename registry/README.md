@@ -2,7 +2,7 @@
 
 These are opt-in choices, separate from the seven first-party core skills. The machine-readable entries are in [skills.registry.json](./skills.registry.json) and [packs.registry.json](./packs.registry.json). Token estimates are rough byte-size/4 estimates for `SKILL.md` only; referenced resources may add context. `installByDefault: false` applies to target-project selections. The repository has one documented exception: an adapted Vercel `find-skills` helper is already installed locally at [`.agents/skills/find-skills/SKILL.md`](../.agents/skills/find-skills/SKILL.md).
 
-The [schemas](./schemas/) define the skills, packs, and MCP registries and the target-project SDD manifest. Representative MCP-registry and manifest fixtures are in [examples/](./examples/); the production MCP catalog is in [mcps.registry.json](./mcps.registry.json). CLI-generated manifests and the custom MCP builder remain future deliverables.
+The [schemas](./schemas/) define the skills, packs, and MCP registries and the target-project SDD manifest. Representative MCP-registry and manifest fixtures are in [examples/](./examples/); the production MCP catalog is in [mcps.registry.json](./mcps.registry.json). The one-time CLI bootstrap and generated target-project manifests remain planned. During bootstrap, users may explicitly opt in to catalog skills or bundles; the CLI does not install them by default or provide a post-init installer. MCP starters are files for developers and agents, not a CLI creation workflow.
 
 ## Choose an option
 
@@ -11,6 +11,18 @@ The [schemas](./schemas/) define the skills, packs, and MCP registries and the t
 3. **AI-enabled CI security** — select `trailofbits.agentic-actions-auditor` only when auditing GitHub Actions workflows that run AI coding agents. Its CC BY-SA 4.0 terms must be preserved when copying or adapting it.
 4. **Frontend web bundle** — select `frontend-web` for a React/Next.js project to include the UI/UX and React/Next.js entries together.
 5. **Other** — describe the capability or project-specific need. The agent uses the installed [find-skills helper](../.agents/skills/find-skills/SKILL.md) to discover and assess candidates, then tailors a proposal to the request.
+
+### Adding an optional skill after project bootstrap
+
+There is no automated post-init installer in this repository. A project owner may ask a chosen coding agent to add a catalog skill or bundle manually:
+
+1. Select an exact catalog skill ID or bundle ID from this repository's registry or an owner-provided copy. The registries and schemas are not copied into initialized projects; if the exact pinned entry is unavailable, stop and ask the owner rather than guessing or using a floating source. Do not treat the repository-local `find-skills` helper as an installer.
+2. Before downloading, have the agent display the selected IDs, publisher, source repository, full commit SHA, license, compatibility notes, supporting files, and target paths; explicitly approve the operation.
+3. Retrieve only the catalog-pinned commit and copy the skill files to `.agents/skills/<skill-id>/`. For a bundle, copy exactly its listed skills and preserve their license/attribution files.
+4. Do not execute downloaded scripts or install dependencies as part of copying the skill.
+5. Update `sdd.manifest.json` with the selected skill IDs and managed-file source/target records, then validate it against this repository's `registry/schemas/sdd-manifest.schema.json` or an owner-provided copy. If the schema is unavailable, ask the owner to provide it rather than assuming a valid manifest shape.
+
+This manual/agent-led procedure is not a command or installer. If the project needs repeatable automated post-init installation, that requires a separately specified tool.
 
 ## Opt-in MCP catalog
 
