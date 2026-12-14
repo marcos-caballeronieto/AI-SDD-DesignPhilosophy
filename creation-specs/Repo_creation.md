@@ -200,9 +200,10 @@ Status checked on 2026-12-13 — **complete; Python 3.10 runtime compatibility r
 
 ## Phase 4 status
 
-Status checked on 2026-12-13 — **implementation present; acceptance closure remains in progress**.
+**Complete — all nine revised acceptance objectives have Windows evidence.** Detailed results are recorded in the [CLI completion evidence](cli/cli_creation.md#phase-4-completion-evidence).
 
 - **Platform scope:** Windows with Node.js 20 is the required verification platform. Linux and macOS runs are optional portability checks and do not block completion.
-- **Behavior:** The CLI implements `sdd init`, and declining the optional third-party fetch confirmation continues with the first-party bootstrap only.
-- **Verification:** Windows typecheck, unit tests, E2E tests, build, package dry-run, and a manual initialization smoke test have passed locally.
-- **Remaining evidence:** Phase 4 is not marked complete until the revised nine CLI objectives have their specified Windows evidence. Required automated evidence includes all mode/tier combinations, critical safety and rollback cases, and mocked third-party authorization/pin/limit/failure behavior. Linux/macOS runs and live GitHub fetches are optional.
+- **Behavior:** The CLI implements only the one-time `sdd init` bootstrap, safely handles optional pinned third-party resources, and hands the initialized project to the user's chosen agent.
+- **Verification:** Clean install, typecheck, unit/integration and E2E suites, build, help/version, package dry-run, packaged invocation outside the repository, and README examples passed on Windows with Node.js 20.20.2.
+- **Optional checks:** Linux/macOS runs and live GitHub fetches were not run; neither is required for Phase 4 completion.
+- **Dependency note:** `npm ci` reported three audit findings (one moderate, two critical); dependency changes were outside this acceptance work.

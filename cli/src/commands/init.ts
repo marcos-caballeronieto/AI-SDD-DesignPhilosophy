@@ -56,6 +56,7 @@ interface PacksRegistry {
 interface FetchedSkillFile {
   relativePath: string;
   content: Buffer;
+  sourcePath?: string;
 }
 
 interface FetchedSkill {
@@ -64,6 +65,14 @@ interface FetchedSkill {
   commit: string;
   directory: string;
   files: FetchedSkillFile[];
+}
+
+interface GitTreeEntry {
+  path: string;
+  type: string;
+  mode?: string;
+  sha: string;
+  size?: number;
 }
 
 export async function initProject(projectRoot: string, options: InitOptions): Promise<void> {
@@ -92,6 +101,17 @@ export async function initProject(projectRoot: string, options: InitOptions): Pr
 
   const selectedSkillIds = new Set(options.skill ?? []);
   const selectedBundleIds = new Set(options.bundle ?? []);
+  const addBundleSkills = (bundleId: string): void => {
+    const pack = packRegistry.packs.find((item) => item.id === bundleId);
+    if (!pack) throw new Error(`Unknown bundle "${bundleId}". Choose an id from the packaged packs registry.`);
+    for (const packSkill of pack.skills) {
+      const catalogSkill = skillRegistry.skills.find((item) => item.id === packSkill.id);
+      if (!catalogSkill || catalogSkill.source.commit !== packSkill.commit) {
+        throw new Error(`Bundle "${bundleId}" pin for "${packSkill.id}" does not match the skills registry.`);
+      }
+      selectedSkillIds.add(packSkill.id);
+    }
+  };
   if (!interactive && selectedBundleIds.size === 0 && selectedSkillIds.size === 0 &&
       options.fetchThirdParty) {
     throw new Error("--fetch-third-party requires at least one --skill or --bundle selection.");
@@ -101,9 +121,7 @@ export async function initProject(projectRoot: string, options: InitOptions): Pr
   }
 
   for (const bundleId of selectedBundleIds) {
-    const pack = packRegistry.packs.find((item) => item.id === bundleId);
-    if (!pack) throw new Error(`Unknown bundle "${bundleId}". Choose an id from the packaged packs registry.`);
-    for (const skill of pack.skills) selectedSkillIds.add(skill.id);
+    addBundleSkills(bundleId);
   }
 
   if (interactive && !options.skill?.length && !options.bundle?.length) {
@@ -127,9 +145,7 @@ export async function initProject(projectRoot: string, options: InitOptions): Pr
   }
 
   for (const bundleId of selectedBundleIds) {
-    const pack = packRegistry.packs.find((item) => item.id === bundleId);
-    if (!pack) throw new Error(`Unknown bundle "${bundleId}". Choose an id from the packaged packs registry.`);
-    for (const skill of pack.skills) selectedSkillIds.add(skill.id);
+    addBundleSkills(bundleId);
   }
 
   for (const skillId of selectedSkillIds) {
@@ -143,7 +159,7 @@ export async function initProject(projectRoot: string, options: InitOptions): Pr
     .map((id) => skillRegistry.skills.find((item) => item.id === id))
     .filter((item): item is SkillRegistryEntry => Boolean(item));
 
-  if (interactive && selectedSkills.length > 0) {
+  if (selectedSkills.length > 0) {
     for (const skill of selectedSkills) {
       console.log(`Selected skill: ${skill.name} (${skill.id})`);
       console.log(`  Publisher: ${skill.publisher}`);
@@ -152,6 +168,9 @@ export async function initProject(projectRoot: string, options: InitOptions): Pr
       console.log(`  Source: ${skill.source.repository}@${skill.source.commit}/${skill.source.directory}`);
       if (skill.licenseFile) console.log(`  License file: ${skill.licenseFile}`);
     }
+  }
+
+  if (interactive && selectedSkills.length > 0) {
     const authorized = await promptConfirm("Fetch and install the selected pinned third-party content?");
     if (!authorized) {
       selectedSkills.length = 0;
@@ -243,12 +262,11 @@ async function buildStagedProject(
 ): Promise<{ files: StagedFile[] }> {
   const files: StagedFile[] = [];
   const managed: ManagedFile[] = [];
-  const add = (relativeTarget: string, content: string | Buffer, source: string, kind: ManagedFile["kind"]) => {
-    const absolute = rejectSymlinkEscape(projectRoot, relativeTarget).then((target) => ({ target, content, source, kind }));
-    // Absolute resolution is awaited later by the caller through Promise.all.
-    stagedPromises.push(absolute);
+  const stagedResources: Array<StagedFile & { kind: ManagedFile["kind"] }> = [];
+  const add = async (relativeTarget: string, content: string | Buffer, source: string, kind: ManagedFile["kind"]) => {
+    const target = await rejectSymlinkEscape(projectRoot, relativeTarget);
+    stagedResources.push({ target, content, source, kind });
   };
-  const stagedPromises: Array<Promise<{ target: string; content: string | Buffer; source: string; kind: ManagedFile["kind"] }>> = [];
 
   const rulesTemplate = await readText("templates/rules/core/AGENTS.md.tmpl");
   const sddPointers = mode === "mvp"
@@ -263,7 +281,7 @@ async function buildStagedProject(
     .replaceAll("{{AVAILABLE_SKILL_POINTERS}}", skillPointers)
     .replaceAll("{{AVAILABLE_CHECK_POINTERS}}", "- `templates/sdd/` — reusable SDD templates");
   if (agents.split(/\r?\n/).length >= 150) throw new Error("Generated AGENTS.md would exceed 150 lines.");
-  add("AGENTS.md", agents, "templates/rules/core/AGENTS.md.tmpl", "agent-instructions");
+  await add("AGENTS.md", agents, "templates/rules/core/AGENTS.md.tmpl", "agent-instructions");
 
   const featureTemplate = await readText("templates/sdd/project/FEATURES.md");
   const inventoryLines = featureTemplate.split(/\r?\n/).filter((line) => !/^\|\s*FEAT-\{\{NUMBER\}\}/.test(line));
@@ -272,7 +290,7 @@ async function buildStagedProject(
     const displayName = feature.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
     inventory = inventory.replace("## Field definitions", `| FEAT-01 | ${displayName} | planned | speccing | None | ${tier} | [${feature}](./features/${feature}/) |\n\n## Field definitions`);
   }
-  add("sdd/FEATURES.md", inventory, "templates/sdd/project/FEATURES.md", "sdd-document");
+  await add("sdd/FEATURES.md", inventory, "templates/sdd/project/FEATURES.md", "sdd-document");
 
   const documentBase = mode === "mvp" ? "sdd/mvp" : `sdd/features/${feature}`;
   for (const fileName of tierFiles(tier)) {
@@ -283,30 +301,29 @@ async function buildStagedProject(
         : `templates/sdd/${tier}`;
     const source = `${sourceBase}/${fileName}`;
     const content = await readText(source);
-    add(`${documentBase}/${fileName}`, content, source, "sdd-document");
+    await add(`${documentBase}/${fileName}`, content, source, "sdd-document");
   }
 
   for (const ruleId of coreRuleIds) {
     const source = `.agents/rules/${ruleId}.md`;
-    add(`.agents/rules/${ruleId}.md`, await readText(source), source, "rule");
+    await add(`.agents/rules/${ruleId}.md`, await readText(source), source, "rule");
   }
   for (const skillId of coreSkillIds) {
-    await addDirectoryFiles(projectRoot, files, stagedPromises, `skills/${skillId}`, `.agents/skills/${skillId}`, "skill");
+    await addDirectoryFiles(projectRoot, stagedResources, `skills/${skillId}`, `.agents/skills/${skillId}`, "skill");
   }
-  await addDirectoryFiles(projectRoot, files, stagedPromises, "templates/sdd", "templates/sdd", "sdd-document");
-  await addDirectoryFiles(projectRoot, files, stagedPromises, "templates/mcp-starters", "templates/mcp-starters", "mcp-config");
+  await addDirectoryFiles(projectRoot, stagedResources, "templates/sdd", "templates/sdd", "sdd-document");
+  await addDirectoryFiles(projectRoot, stagedResources, "templates/mcp-starters", "templates/mcp-starters", "mcp-config");
 
   if (fetchedSkills.length > 0) {
     for (const skill of fetchedSkills) {
       for (const file of skill.files) {
-        add(`.agents/skills/${skill.id}/${file.relativePath}`, file.content,
-          `${skill.repository}@${skill.commit}/${skill.directory}/${file.relativePath}`, "skill");
+        await add(`.agents/skills/${skill.id}/${file.relativePath}`, file.content,
+          `${skill.repository}@${skill.commit}/${file.sourcePath ?? `${skill.directory}/${file.relativePath}`}`, "skill");
       }
     }
   }
 
-  const resolved = await Promise.all(stagedPromises);
-  for (const item of resolved) {
+  for (const item of stagedResources) {
     validateRelativeTarget(projectRoot, path.relative(projectRoot, item.target).replace(/\\/g, "/"));
     files.push({ target: item.target, content: item.content, source: item.source, kind: item.kind });
     managed.push({ source: item.source, target: path.relative(projectRoot, item.target).replace(/\\/g, "/"), kind: item.kind });
@@ -340,14 +357,13 @@ async function buildStagedProject(
 
 async function addDirectoryFiles(
   projectRoot: string,
-  _files: StagedFile[],
-  stagedPromises: Array<Promise<{ target: string; content: string | Buffer; source: string; kind: ManagedFile["kind"] }>>,
+  stagedResources: Array<StagedFile & { kind: ManagedFile["kind"] }>,
   sourceDirectory: string,
   targetDirectory: string,
   kind: ManagedFile["kind"]
 ): Promise<void> {
   const sourceRoot = path.join(assetsDir(), sourceDirectory);
-  await addDirectoryRecursive(projectRoot, sourceRoot, sourceRoot, targetDirectory, kind, stagedPromises);
+  await addDirectoryRecursive(projectRoot, sourceRoot, sourceRoot, targetDirectory, kind, stagedResources);
 }
 
 async function addDirectoryRecursive(
@@ -356,24 +372,22 @@ async function addDirectoryRecursive(
   directory: string,
   targetDirectory: string,
   kind: ManagedFile["kind"],
-  stagedPromises: Array<Promise<{ target: string; content: string | Buffer; source: string; kind: ManagedFile["kind"] }>>
+  stagedResources: Array<StagedFile & { kind: ManagedFile["kind"] }>
 ): Promise<void> {
   const entries = await readdir(directory, { withFileTypes: true });
   for (const entry of entries) {
     const absolute = path.join(directory, entry.name);
     if (entry.isSymbolicLink()) throw new Error(`Packaged resource is a symlink: "${absolute}".`);
     if (entry.isDirectory()) {
-      await addDirectoryRecursive(projectRoot, sourceRoot, absolute, targetDirectory, kind, stagedPromises);
+      await addDirectoryRecursive(projectRoot, sourceRoot, absolute, targetDirectory, kind, stagedResources);
     } else if (entry.isFile()) {
       const relativeSource = path.relative(sourceRoot, absolute).replace(/\\/g, "/");
       const relativeTarget = `${targetDirectory}/${relativeSource}`;
       const content = await readFile(absolute);
       const absoluteSource = path.join(sourceRoot, relativeSource).replace(/\\/g, "/");
       const sourceLabel = path.relative(assetsDir(), absoluteSource).replace(/\\/g, "/");
-      stagedPromises.push((async () => {
-        const target = await rejectSymlinkEscape(projectRoot, relativeTarget);
-        return { target, content, source: sourceLabel, kind };
-      })());
+      const target = await rejectSymlinkEscape(projectRoot, relativeTarget);
+      stagedResources.push({ target, content, source: sourceLabel, kind });
     }
   }
 }
@@ -394,58 +408,86 @@ async function fetchThirdPartySkills(skills: SkillRegistryEntry[]): Promise<Fetc
     if (!Array.isArray(tree.tree)) throw new Error(`Pinned source for "${skill.id}" returned no verifiable file tree.`);
 
     const prefix = `${skill.source.directory.replace(/^\/+|\/+$/g, "")}/`;
-    const files = tree.tree.filter((item: { path: string; type: string; mode?: string }) =>
-      item.type === "blob" &&
-      item.path.startsWith(prefix) &&
-      !item.path.slice(prefix.length).startsWith("../")
+    if (!tree.tree.every((item: unknown) =>
+      typeof item === "object" && item !== null &&
+      typeof (item as GitTreeEntry).path === "string" &&
+      typeof (item as GitTreeEntry).type === "string"
+    )) {
+      throw new Error(`Pinned source for "${skill.id}" returned an invalid file tree.`);
+    }
+
+    const treeEntries = tree.tree as GitTreeEntry[];
+    const skillEntries = treeEntries.filter((item) => item.path.startsWith(prefix));
+    const invalidEntries = skillEntries.filter((item) =>
+      item.type === "commit" ||
+      !["tree", "blob"].includes(item.type) ||
+      (item.type === "blob" && !["100644", "100755"].includes(item.mode ?? ""))
+    );
+    if (invalidEntries.length > 0) {
+      throw new Error(`Pinned skill "${skill.id}" contains a symlink, submodule, or non-regular file.`);
+    }
+    const files = skillEntries.filter((item) =>
+      item.type === "blob" && !item.path.slice(prefix.length).startsWith("../")
     );
     if (files.length > 200) throw new Error(`Pinned skill "${skill.id}" exceeds the 200-file limit.`);
 
-    const selected: FetchedSkillFile[] = [];
+    const validatedFiles: Array<{ entry: GitTreeEntry; relativePath: string; size: number }> = [];
+    const relativePaths = new Set<string>();
     let totalBytes = 0;
-    for (const item of files as Array<{ path: string; sha: string; size?: number }>) {
+    for (const item of files) {
       const relativePath = item.path.slice(prefix.length);
       if (!relativePath || relativePath.includes("..") || relativePath.startsWith("/") || relativePath.includes("\\") ||
           relativePath.split("/").includes("..")) {
         throw new Error(`Pinned skill "${skill.id}" contains an invalid file path.`);
       }
-      const size = Number(item.size ?? 0);
+      if (relativePaths.has(relativePath)) throw new Error(`Pinned skill "${skill.id}" contains duplicate file paths.`);
+      relativePaths.add(relativePath);
+      const size = Number(item.size);
+      if (!Number.isSafeInteger(size) || size < 0) {
+        throw new Error(`Pinned skill "${skill.id}" contains an invalid file size.`);
+      }
       if (size > 2 * 1024 * 1024) throw new Error(`Pinned skill "${skill.id}" contains a file larger than 2 MiB.`);
       totalBytes += size;
-      if (totalBytes > 10 * 1024 * 1024) throw new Error(`Pinned skill "${skill.id}" exceeds the 10 MiB total limit.`);
-
-      const blobUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/git/blobs/${item.sha}`;
-      const blob = await githubApiJson(blobUrl, `Unable to download a pinned file for "${skill.id}".`);
-      if (blob.sha && typeof blob.sha === "string" && blob.sha !== item.sha) {
-        throw new Error(`Downloaded blob did not match the pinned SHA for "${skill.id}".`);
-      }
-      if (blob.encoding !== "base64" || typeof blob.content !== "string") {
-        throw new Error(`Downloaded content for "${skill.id}" was not a base64 regular file.`);
-      }
-      const content = Buffer.from(blob.content.replace(/\n/g, ""), "base64");
-      if (content.length > 2 * 1024 * 1024) throw new Error(`Pinned skill "${skill.id}" contains a file larger than 2 MiB.`);
-      selected.push({ relativePath, content });
+      validatedFiles.push({ entry: item, relativePath, size });
     }
 
+    const hasSkillInstructions = validatedFiles.some((file) => file.relativePath === "SKILL.md");
+    if (!hasSkillInstructions) throw new Error(`Pinned skill "${skill.id}" does not contain SKILL.md.`);
+
+    let externalLicense: { entry: GitTreeEntry; size: number } | undefined;
     if (skill.licenseFile) {
       validateCatalogDirectory(skill.licenseFile, skill.id);
-      const licenseItem = (tree.tree as Array<{ path: string; type: string; sha: string; size?: number }>)
-        .find((item) => item.type === "blob" && item.path === skill.licenseFile);
+      const licenseItem = treeEntries.find((item) =>
+        item.type === "blob" && ["100644", "100755"].includes(item.mode ?? "") && item.path === skill.licenseFile
+      );
       if (!licenseItem) throw new Error(`Declared license file for "${skill.id}" was not found at pinned source.`);
-      if (selected.length >= 200) throw new Error(`Pinned skill "${skill.id}" exceeds the 200-file limit.`);
-      const licenseSize = Number(licenseItem.size ?? 0);
-      totalBytes += licenseSize;
-      if (licenseSize > 2 * 1024 * 1024 || totalBytes > 10 * 1024 * 1024) {
-        throw new Error(`Pinned skill "${skill.id}" exceeds the external license size limits.`);
+      if (!skill.licenseFile.startsWith(prefix)) {
+        const licenseSize = Number(licenseItem.size);
+        if (!Number.isSafeInteger(licenseSize) || licenseSize < 0) {
+          throw new Error(`Declared license file for "${skill.id}" has an invalid size.`);
+        }
+        if (validatedFiles.length >= 200) throw new Error(`Pinned skill "${skill.id}" exceeds the 200-file limit.`);
+        if (licenseSize > 2 * 1024 * 1024) {
+          throw new Error(`Declared license file for "${skill.id}" is larger than 2 MiB.`);
+        }
+        totalBytes += licenseSize;
+        externalLicense = { entry: licenseItem, size: licenseSize };
       }
-      const blobUrl = `https://api.github.com/repos/${parsed.owner}/${parsed.repo}/git/blobs/${licenseItem.sha}`;
-      const blob = await githubApiJson(blobUrl, `Unable to download the license file for "${skill.id}".`);
-      if (blob.encoding !== "base64" || typeof blob.content !== "string") {
-        throw new Error(`License file for "${skill.id}" was not a regular base64 file.`);
-      }
+    }
+    if (totalBytes > 10 * 1024 * 1024) throw new Error(`Pinned skill "${skill.id}" exceeds the 10 MiB total limit.`);
+
+    const selected: FetchedSkillFile[] = [];
+    for (const file of validatedFiles) {
+      selected.push({
+        relativePath: file.relativePath,
+        content: await fetchGitHubBlob(file.entry, file.size, parsed.owner, parsed.repo, skill.id)
+      });
+    }
+    if (externalLicense) {
       selected.push({
         relativePath: "LICENSE",
-        content: Buffer.from(blob.content.replace(/\n/g, ""), "base64")
+        content: await fetchGitHubBlob(externalLicense.entry, externalLicense.size, parsed.owner, parsed.repo, skill.id),
+        sourcePath: skill.licenseFile
       });
     }
 
@@ -458,6 +500,33 @@ async function fetchThirdPartySkills(skills: SkillRegistryEntry[]): Promise<Fetc
     });
   }
   return fetched;
+}
+
+async function fetchGitHubBlob(
+  entry: GitTreeEntry,
+  expectedSize: number,
+  owner: string,
+  repository: string,
+  skillId: string
+): Promise<Buffer> {
+  if (!/^[a-f0-9]{40}$/.test(entry.sha)) {
+    throw new Error(`Pinned skill "${skillId}" contains an invalid blob SHA.`);
+  }
+  const blobUrl = `https://api.github.com/repos/${owner}/${repository}/git/blobs/${entry.sha}`;
+  const blob = await githubApiJson(blobUrl, `Unable to download a pinned file for "${skillId}".`);
+  if (blob.sha !== entry.sha) throw new Error(`Downloaded blob did not match the pinned SHA for "${skillId}".`);
+  if (blob.encoding !== "base64" || typeof blob.content !== "string") {
+    throw new Error(`Downloaded content for "${skillId}" was not a base64 regular file.`);
+  }
+  const base64 = blob.content.replace(/\s/g, "");
+  if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(base64)) {
+    throw new Error(`Downloaded content for "${skillId}" is not valid base64.`);
+  }
+  const content = Buffer.from(base64, "base64");
+  if (content.length !== expectedSize) {
+    throw new Error(`Downloaded file size did not match the pinned tree for "${skillId}".`);
+  }
+  return content;
 }
 
 function parseGitHubRepository(repository: string): { owner: string; repo: string } | null {

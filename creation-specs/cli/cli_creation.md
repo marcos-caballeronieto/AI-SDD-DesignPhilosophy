@@ -413,3 +413,17 @@ Required end-to-end scenarios:
 9. Execute documented README commands and confirm examples and output paths match behavior.
 
 Run the required suite on Windows using Node.js 20. Linux/macOS runs and live network fetching are optional portability/manual checks and do not block completion. The CLI is complete only when all nine objectives have the automated or documented Windows evidence above. Project-level SDD checks and agent work are deliberately outside the CLI's acceptance criteria.
+
+## 15. Phase 4 completion evidence
+
+All nine acceptance objectives are complete. Verification was performed on Windows with Node.js 20.20.2 and npm 10.8.2:
+
+- `npm ci` completed from the lockfile.
+- `npm run check` passed: typecheck, 9 unit/integration tests across 5 files, and 26 E2E tests.
+- `npm run build` passed; the generated CLI returned the expected help and version output.
+- `npm pack --dry-run` included 64 files, including the required executable and packaged resources.
+- The packed tarball installed in a temporary directory and initialized a feature/Small project while invoked from outside the repository.
+- README MVP/Small, feature/Heavy, and dry-run examples were executed in temporary folders; generated paths matched the documentation and dry-runs wrote nothing. The third-party example was exercised in dry-run mode; live fetching remains optional.
+- Automated tests cover all six mode/tier combinations, conflict/traversal/symlink/rollback protections, mocked third-party authorization and pinned-source validation, and absence of subprocess execution on success and representative failure paths.
+
+Linux/macOS and live GitHub fetch checks were not run because they are optional. `npm ci` reported three dependency audit findings (one moderate and two critical); they were not changed as part of this acceptance work.
