@@ -8,6 +8,29 @@ permissions:
   contents: read
 
 jobs:
+  registry-validation:
+    name: Registry and schema validation
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: cli/package-lock.json
+
+      - name: Install CLI dependencies
+        working-directory: cli
+        run: npm ci
+
+      - name: Validate registries and schemas
+        working-directory: cli
+        run: npm run validate:registry
+
   cli-windows:
     name: CLI (Windows, Node 20)
     runs-on: windows-latest

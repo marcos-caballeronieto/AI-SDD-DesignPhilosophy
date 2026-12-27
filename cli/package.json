@@ -16,7 +16,8 @@
     "typecheck": "npm run prepare:resources && tsc -p tsconfig.json --noEmit",
     "test": "npm run prepare:resources && vitest run test/unit test/integration",
     "test:e2e": "npm run prepare:resources && vitest run test/e2e",
-    "check": "npm run typecheck && npm test && npm run test:e2e"
+    "check": "npm run typecheck && npm test && npm run test:e2e",
+    "validate:registry": "node ../scripts/validate-registry.mjs"
   },
   "dependencies": {
     "@inquirer/prompts": "7.8.6",
