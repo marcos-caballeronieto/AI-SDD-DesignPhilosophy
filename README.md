@@ -47,14 +47,8 @@ Each specification should define measurable `OBJ-xx` acceptance objectives and s
 
 ## Getting started
 
-Build and run the one-time bootstrapper from [cli/](./cli/):
-
-```powershell
-cd cli
-npm ci
-npm run build
-node .\dist\index.js init --yes
-```
+Follow the [getting-started guide](./docs/getting-started.md) to build the
+one-time bootstrapper and initialize a project in a separate directory.
 
 To review the available core skills and optional third-party choices, start with [skills/README.md](./skills/README.md) and [registry/README.md](./registry/README.md). CLI usage is documented in [cli/README.md](./cli/README.md).
 
