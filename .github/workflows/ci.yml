@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cli-windows:
+    name: CLI (Windows, Node 20)
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: cli/package-lock.json
+
+      - name: Install dependencies
+        working-directory: cli
+        run: npm ci
+
+      - name: Typecheck and run tests
+        working-directory: cli
+        run: npm run check
+
+      - name: Build CLI
+        working-directory: cli
+        run: npm run build
+
+      - name: Verify CLI help and version
+        working-directory: cli
+        run: |
+          node .\dist\index.js --help
+          node .\dist\index.js --version
+
+      - name: Verify package contents
+        working-directory: cli
+        run: npm pack --dry-run
