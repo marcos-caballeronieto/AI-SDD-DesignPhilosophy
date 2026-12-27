@@ -72,6 +72,9 @@ jobs:
         working-directory: cli
         run: npm pack --dry-run
 
+      - name: Smoke-test installed package outside the repository
+        run: .\scripts\ci-bootstrap-smoke.ps1
+
   mcp-typescript-windows:
     name: MCP TypeScript starter (Windows, Node 20)
     runs-on: windows-latest

@@ -2,7 +2,7 @@
 
 A starting point for AI-assisted, Spec-Driven Development (SDD). The project aims to provide a curated source of reusable agent instructions, skills, templates, deterministic checks, and Model Context Protocol (MCP) resources, so each project can adopt only the support it needs.
 
-> **Project status:** The first-party core skills are available in [skills/](./skills/), the repository-local `find-skills` helper is installed in [.agents/skills/](./.agents/skills/), reviewed opt-in third-party choices and the `frontend-web` bundle are listed in [registry/](./registry/), and the SDD templates and core resources are available under [templates/](./templates/). The Phase 4 `sdd init` CLI is implemented, with Windows/Node.js 20 as the required verification platform; Linux/macOS checks are optional. Phase 4 acceptance closure and Phase 5 CI remain. The architecture and status are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
+> **Project status:** The first-party core skills are available in [skills/](./skills/), the repository-local `find-skills` helper is installed in [.agents/skills/](./.agents/skills/), reviewed opt-in third-party choices and the `frontend-web` bundle are listed in [registry/](./registry/), and the SDD templates and core resources are available under [templates/](./templates/). Phase 4 acceptance is complete. The Phase 5 CI workflow includes registry, resource, CLI, MCP starter, and packaged bootstrap checks; its GitHub Actions run remains pending. Windows/Node.js 20 is the required verification platform; Linux/macOS checks are optional. The architecture and status are described in [Repo_creation.md](./creation-specs/Repo_creation.md).
 
 ## Design principles
 
