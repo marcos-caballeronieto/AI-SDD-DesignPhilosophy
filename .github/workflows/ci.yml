@@ -31,6 +31,10 @@ jobs:
         working-directory: cli
         run: npm run validate:registry
 
+      - name: Validate templates and skills
+        working-directory: cli
+        run: npm run validate:resources
+
   cli-windows:
     name: CLI (Windows, Node 20)
     runs-on: windows-latest
